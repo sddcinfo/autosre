@@ -1,0 +1,1378 @@
+[
+  {
+    "idx": 0,
+    "prompt": "Write a Python function that returns the nth Fibonacci number.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.002781572053208947
+      },
+      {
+        "token": "Thinking",
+        "logprob": -6.127781391143799
+      },
+      {
+        "token": "The",
+        "logprob": -7.627781391143799
+      },
+      {
+        "token": "This",
+        "logprob": -10.002781867980957
+      },
+      {
+        "token": "We",
+        "logprob": -10.877781867980957
+      },
+      {
+        "token": "here",
+        "logprob": -11.752781867980957
+      },
+      {
+        "token": " Here",
+        "logprob": -11.877781867980957
+      },
+      {
+        "token": "Let",
+        "logprob": -12.315281867980957
+      },
+      {
+        "token": "Hmm",
+        "logprob": -13.065281867980957
+      },
+      {
+        "token": "Below",
+        "logprob": -13.377781867980957
+      },
+      {
+        "token": "Consider",
+        "logprob": -13.440281867980957
+      },
+      {
+        "token": "thinking",
+        "logprob": -13.440281867980957
+      },
+      {
+        "token": "I",
+        "logprob": -13.690281867980957
+      },
+      {
+        "token": "Are",
+        "logprob": -13.877781867980957
+      },
+      {
+        "token": "Think",
+        "logprob": -13.940281867980957
+      },
+      {
+        "token": "Thought",
+        "logprob": -14.002781867980957
+      },
+      {
+        "token": "thought",
+        "logprob": -14.065281867980957
+      },
+      {
+        "token": "To",
+        "logprob": -14.127781867980957
+      },
+      {
+        "token": " here",
+        "logprob": -14.127781867980957
+      },
+      {
+        "token": "Given",
+        "logprob": -14.127781867980957
+      }
+    ]
+  },
+  {
+    "idx": 1,
+    "prompt": "Translate to Japanese: The quarterly revenue exceeded expectations.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.0006095697171986103
+      },
+      {
+        "token": "Thinking",
+        "logprob": -7.750609397888184
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -10.188109397888184
+      },
+      {
+        "token": "Hmm",
+        "logprob": -10.688109397888184
+      },
+      {
+        "token": "Okay",
+        "logprob": -11.063109397888184
+      },
+      {
+        "token": "The",
+        "logprob": -11.063109397888184
+      },
+      {
+        "token": "\u30e6\u30fc\u30b6\u30fc",
+        "logprob": -11.813109397888184
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -11.813109397888184
+      },
+      {
+        "token": "Consider",
+        "logprob": -12.000609397888184
+      },
+      {
+        "token": "We",
+        "logprob": -12.125609397888184
+      },
+      {
+        "token": "User",
+        "logprob": -12.313109397888184
+      },
+      {
+        "token": " Here",
+        "logprob": -12.313109397888184
+      },
+      {
+        "token": "Think",
+        "logprob": -12.688109397888184
+      },
+      {
+        "token": "HERE",
+        "logprob": -13.063109397888184
+      },
+      {
+        "token": "\u8003\u8651",
+        "logprob": -13.063109397888184
+      },
+      {
+        "token": "Below",
+        "logprob": -13.125609397888184
+      },
+      {
+        "token": "here",
+        "logprob": -13.188109397888184
+      },
+      {
+        "token": "Let",
+        "logprob": -13.375609397888184
+      },
+      {
+        "token": "This",
+        "logprob": -13.438109397888184
+      },
+      {
+        "token": "\u9019\u88e1",
+        "logprob": -13.500609397888184
+      }
+    ]
+  },
+  {
+    "idx": 2,
+    "prompt": "\u7ffb\u8a33\u3057\u3066\u304f\u3060\u3055\u3044\uff08\u82f1\u8a9e\u3078\uff09: \u4f1a\u8b70\u306e\u8b70\u4e8b\u9332\u3092\u9001\u3063\u3066\u304f\u3060\u3055\u3044\u3002",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.000715714821126312
+      },
+      {
+        "token": "Thinking",
+        "logprob": -8.250715255737305
+      },
+      {
+        "token": "We",
+        "logprob": -9.000715255737305
+      },
+      {
+        "token": "\u30e6\u30fc\u30b6\u30fc",
+        "logprob": -10.000715255737305
+      },
+      {
+        "token": "Okay",
+        "logprob": -10.188215255737305
+      },
+      {
+        "token": "Hmm",
+        "logprob": -10.563215255737305
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -10.688215255737305
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -10.688215255737305
+      },
+      {
+        "token": "The",
+        "logprob": -11.000715255737305
+      },
+      {
+        "token": "User",
+        "logprob": -11.313215255737305
+      },
+      {
+        "token": " Here",
+        "logprob": -11.375715255737305
+      },
+      {
+        "token": "Consider",
+        "logprob": -11.625715255737305
+      },
+      {
+        "token": "here",
+        "logprob": -11.750715255737305
+      },
+      {
+        "token": "\u3053\u3053\u3067",
+        "logprob": -11.938215255737305
+      },
+      {
+        "token": "First",
+        "logprob": -12.375715255737305
+      },
+      {
+        "token": "\u8003\u8651",
+        "logprob": -12.375715255737305
+      },
+      {
+        "token": "Considering",
+        "logprob": -12.500715255737305
+      },
+      {
+        "token": "Below",
+        "logprob": -12.625715255737305
+      },
+      {
+        "token": "Let",
+        "logprob": -12.688215255737305
+      },
+      {
+        "token": "_here",
+        "logprob": -12.750715255737305
+      }
+    ]
+  },
+  {
+    "idx": 3,
+    "prompt": "What is the capital of France?",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.07494994252920151
+      },
+      {
+        "token": "Thinking",
+        "logprob": -2.6999499797821045
+      },
+      {
+        "token": "The",
+        "logprob": -5.449949741363525
+      },
+      {
+        "token": "Okay",
+        "logprob": -8.324950218200684
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -9.637450218200684
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -10.074950218200684
+      },
+      {
+        "token": "Think",
+        "logprob": -10.199950218200684
+      },
+      {
+        "token": "Hmm",
+        "logprob": -10.324950218200684
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -10.512450218200684
+      },
+      {
+        "token": "For",
+        "logprob": -10.887450218200684
+      },
+      {
+        "token": "1",
+        "logprob": -11.074950218200684
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -11.324950218200684
+      },
+      {
+        "token": "This",
+        "logprob": -11.387450218200684
+      },
+      {
+        "token": "here",
+        "logprob": -11.699950218200684
+      },
+      {
+        "token": "We",
+        "logprob": -11.762450218200684
+      },
+      {
+        "token": "User",
+        "logprob": -11.824950218200684
+      },
+      {
+        "token": "thinking",
+        "logprob": -11.887450218200684
+      },
+      {
+        "token": "Wait",
+        "logprob": -11.887450218200684
+      },
+      {
+        "token": "Let",
+        "logprob": -12.012450218200684
+      },
+      {
+        "token": "I",
+        "logprob": -12.012450218200684
+      }
+    ]
+  },
+  {
+    "idx": 4,
+    "prompt": "Explain what a hash map is in one sentence.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.4299994707107544
+      },
+      {
+        "token": "Thinking",
+        "logprob": -1.0549994707107544
+      },
+      {
+        "token": "Hmm",
+        "logprob": -7.304999351501465
+      },
+      {
+        "token": "The",
+        "logprob": -7.929999351501465
+      },
+      {
+        "token": "For",
+        "logprob": -9.304999351501465
+      },
+      {
+        "token": "Okay",
+        "logprob": -10.179999351501465
+      },
+      {
+        "token": "User",
+        "logprob": -10.992499351501465
+      },
+      {
+        "token": "thinking",
+        "logprob": -11.429999351501465
+      },
+      {
+        "token": "Think",
+        "logprob": -11.492499351501465
+      },
+      {
+        "token": "A",
+        "logprob": -11.554999351501465
+      },
+      {
+        "token": "Looking",
+        "logprob": -12.117499351501465
+      },
+      {
+        "token": "We",
+        "logprob": -12.179999351501465
+      },
+      {
+        "token": " thinking",
+        "logprob": -12.429999351501465
+      },
+      {
+        "token": "here",
+        "logprob": -12.742499351501465
+      },
+      {
+        "token": "This",
+        "logprob": -12.742499351501465
+      },
+      {
+        "token": "Thought",
+        "logprob": -12.804999351501465
+      },
+      {
+        "token": "Let",
+        "logprob": -12.929999351501465
+      },
+      {
+        "token": "First",
+        "logprob": -12.929999351501465
+      },
+      {
+        "token": "Given",
+        "logprob": -12.992499351501465
+      },
+      {
+        "token": "Wait",
+        "logprob": -12.992499351501465
+      }
+    ]
+  },
+  {
+    "idx": 5,
+    "prompt": "Continue the sequence: 2, 4, 8, 16,",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.07909000664949417
+      },
+      {
+        "token": "Thinking",
+        "logprob": -2.579090118408203
+      },
+      {
+        "token": "The",
+        "logprob": -9.329090118408203
+      },
+      {
+        "token": "We",
+        "logprob": -9.704090118408203
+      },
+      {
+        "token": "here",
+        "logprob": -11.954090118408203
+      },
+      {
+        "token": "thinking",
+        "logprob": -12.079090118408203
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -12.204090118408203
+      },
+      {
+        "token": "Okay",
+        "logprob": -12.579090118408203
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -12.641590118408203
+      },
+      {
+        "token": "Think",
+        "logprob": -12.704090118408203
+      },
+      {
+        "token": " thinking",
+        "logprob": -12.766590118408203
+      },
+      {
+        "token": "User",
+        "logprob": -12.829090118408203
+      },
+      {
+        "token": " Here",
+        "logprob": -13.141590118408203
+      },
+      {
+        "token": "Thought",
+        "logprob": -13.141590118408203
+      },
+      {
+        "token": "Let",
+        "logprob": -13.391590118408203
+      },
+      {
+        "token": "\u8fd9\u91cc\u662f",
+        "logprob": -13.829090118408203
+      },
+      {
+        "token": "thought",
+        "logprob": -13.891590118408203
+      },
+      {
+        "token": "Hmm",
+        "logprob": -14.079090118408203
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -14.079090118408203
+      },
+      {
+        "token": "Wait",
+        "logprob": -14.329090118408203
+      }
+    ]
+  },
+  {
+    "idx": 6,
+    "prompt": "Fix the bug: def add(a, b): return a - b",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.01280514057725668
+      },
+      {
+        "token": "Thinking",
+        "logprob": -4.887804985046387
+      },
+      {
+        "token": "The",
+        "logprob": -5.512804985046387
+      },
+      {
+        "token": "Let",
+        "logprob": -8.137804985046387
+      },
+      {
+        "token": "This",
+        "logprob": -8.262804985046387
+      },
+      {
+        "token": "We",
+        "logprob": -8.887804985046387
+      },
+      {
+        "token": "here",
+        "logprob": -9.387804985046387
+      },
+      {
+        "token": "To",
+        "logprob": -10.200304985046387
+      },
+      {
+        "token": "thought",
+        "logprob": -10.262804985046387
+      },
+      {
+        "token": "Got",
+        "logprob": -10.325304985046387
+      },
+      {
+        "token": "Consider",
+        "logprob": -10.575304985046387
+      },
+      {
+        "token": "Think",
+        "logprob": -11.012804985046387
+      },
+      {
+        "token": "thinking",
+        "logprob": -11.075304985046387
+      },
+      {
+        "token": "Thought",
+        "logprob": -11.137804985046387
+      },
+      {
+        "token": "In",
+        "logprob": -11.387804985046387
+      },
+      {
+        "token": " Here",
+        "logprob": -11.387804985046387
+      },
+      {
+        "token": "Hmm",
+        "logprob": -11.387804985046387
+      },
+      {
+        "token": "```",
+        "logprob": -11.387804985046387
+      },
+      {
+        "token": "Given",
+        "logprob": -11.637804985046387
+      },
+      {
+        "token": "G",
+        "logprob": -11.700304985046387
+      }
+    ]
+  },
+  {
+    "idx": 7,
+    "prompt": "Summarize in one line: The GB10 is a Grace-Blackwell unified-memory system.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.04909910634160042
+      },
+      {
+        "token": "Thinking",
+        "logprob": -3.0490992069244385
+      },
+      {
+        "token": "The",
+        "logprob": -7.924098968505859
+      },
+      {
+        "token": "\n\n",
+        "logprob": -9.92409896850586
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -10.54909896850586
+      },
+      {
+        "token": "User",
+        "logprob": -11.29909896850586
+      },
+      {
+        "token": "For",
+        "logprob": -11.67409896850586
+      },
+      {
+        "token": "Think",
+        "logprob": -11.86159896850586
+      },
+      {
+        "token": "Thought",
+        "logprob": -11.98659896850586
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -12.61159896850586
+      },
+      {
+        "token": "Below",
+        "logprob": -12.61159896850586
+      },
+      {
+        "token": " thinking",
+        "logprob": -12.73659896850586
+      },
+      {
+        "token": " Here",
+        "logprob": -12.86159896850586
+      },
+      {
+        "token": "From",
+        "logprob": -13.42409896850586
+      },
+      {
+        "token": "Hmm",
+        "logprob": -13.48659896850586
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -13.67409896850586
+      },
+      {
+        "token": "This",
+        "logprob": -13.79909896850586
+      },
+      {
+        "token": "Looking",
+        "logprob": -13.79909896850586
+      },
+      {
+        "token": "Enter",
+        "logprob": -13.92409896850586
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -13.98659896850586
+      }
+    ]
+  },
+  {
+    "idx": 8,
+    "prompt": "What does the SQL keyword JOIN do?",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.000856747676152736
+      },
+      {
+        "token": "Thinking",
+        "logprob": -7.625856876373291
+      },
+      {
+        "token": "The",
+        "logprob": -8.375856399536133
+      },
+      {
+        "token": "Hmm",
+        "logprob": -10.125856399536133
+      },
+      {
+        "token": "This",
+        "logprob": -10.625856399536133
+      },
+      {
+        "token": "We",
+        "logprob": -11.000856399536133
+      },
+      {
+        "token": "Let",
+        "logprob": -11.688356399536133
+      },
+      {
+        "token": "here",
+        "logprob": -11.688356399536133
+      },
+      {
+        "token": "Okay",
+        "logprob": -12.813356399536133
+      },
+      {
+        "token": " Here",
+        "logprob": -12.875856399536133
+      },
+      {
+        "token": "In",
+        "logprob": -12.938356399536133
+      },
+      {
+        "token": "A",
+        "logprob": -12.938356399536133
+      },
+      {
+        "token": "I",
+        "logprob": -13.063356399536133
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -13.313356399536133
+      },
+      {
+        "token": "HERE",
+        "logprob": -13.563356399536133
+      },
+      {
+        "token": "```",
+        "logprob": -13.750856399536133
+      },
+      {
+        "token": "Below",
+        "logprob": -13.813356399536133
+      },
+      {
+        "token": "User",
+        "logprob": -14.000856399536133
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -14.000856399536133
+      },
+      {
+        "token": "Users",
+        "logprob": -14.125856399536133
+      }
+    ]
+  },
+  {
+    "idx": 9,
+    "prompt": "Name a primary color.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.3497985005378723
+      },
+      {
+        "token": "Thinking",
+        "logprob": -1.2247984409332275
+      },
+      {
+        "token": "The",
+        "logprob": -7.099798679351807
+      },
+      {
+        "token": "Okay",
+        "logprob": -8.599798202514648
+      },
+      {
+        "token": "User",
+        "logprob": -9.912298202514648
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -10.037298202514648
+      },
+      {
+        "token": "We",
+        "logprob": -10.224798202514648
+      },
+      {
+        "token": "Hmm",
+        "logprob": -10.724798202514648
+      },
+      {
+        "token": "Think",
+        "logprob": -11.162298202514648
+      },
+      {
+        "token": " thinking",
+        "logprob": -11.162298202514648
+      },
+      {
+        "token": "thinking",
+        "logprob": -11.287298202514648
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -11.724798202514648
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -11.787298202514648
+      },
+      {
+        "token": "For",
+        "logprob": -11.849798202514648
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -11.974798202514648
+      },
+      {
+        "token": "here",
+        "logprob": -11.974798202514648
+      },
+      {
+        "token": "A",
+        "logprob": -12.287298202514648
+      },
+      {
+        "token": "Looking",
+        "logprob": -12.349798202514648
+      },
+      {
+        "token": "First",
+        "logprob": -12.474798202514648
+      },
+      {
+        "token": "-thinking",
+        "logprob": -12.537298202514648
+      }
+    ]
+  },
+  {
+    "idx": 10,
+    "prompt": "Convert 100 Fahrenheit to Celsius (just the number).",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.11296556890010834
+      },
+      {
+        "token": "Thinking",
+        "logprob": -2.2379655838012695
+      },
+      {
+        "token": "The",
+        "logprob": -10.48796558380127
+      },
+      {
+        "token": "here",
+        "logprob": -10.73796558380127
+      },
+      {
+        "token": "Okay",
+        "logprob": -11.23796558380127
+      },
+      {
+        "token": " thinking",
+        "logprob": -11.36296558380127
+      },
+      {
+        "token": "\u8fd9\u91cc\u662f",
+        "logprob": -11.86296558380127
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -11.98796558380127
+      },
+      {
+        "token": "thinking",
+        "logprob": -12.23796558380127
+      },
+      {
+        "token": " Here",
+        "logprob": -12.23796558380127
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -12.42546558380127
+      },
+      {
+        "token": "We",
+        "logprob": -12.61296558380127
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -12.67546558380127
+      },
+      {
+        "token": "User",
+        "logprob": -12.80046558380127
+      },
+      {
+        "token": "_here",
+        "logprob": -12.80046558380127
+      },
+      {
+        "token": " here",
+        "logprob": -12.86296558380127
+      },
+      {
+        "token": "HERE",
+        "logprob": -12.98796558380127
+      },
+      {
+        "token": "Think",
+        "logprob": -12.98796558380127
+      },
+      {
+        "token": "Thought",
+        "logprob": -13.17546558380127
+      },
+      {
+        "token": "\u5728\u8fd9\u91cc",
+        "logprob": -13.23796558380127
+      }
+    ]
+  },
+  {
+    "idx": 11,
+    "prompt": "Write a haiku about autumn.",
+    "top": [
+      {
+        "token": "Thinking",
+        "logprob": -0.0027852572966367006
+      },
+      {
+        "token": "Here",
+        "logprob": -6.0027852058410645
+      },
+      {
+        "token": "Hmm",
+        "logprob": -9.002785682678223
+      },
+      {
+        "token": "The",
+        "logprob": -9.752785682678223
+      },
+      {
+        "token": "Okay",
+        "logprob": -11.190285682678223
+      },
+      {
+        "token": "Th",
+        "logprob": -11.252785682678223
+      },
+      {
+        "token": " thinking",
+        "logprob": -11.440285682678223
+      },
+      {
+        "token": "thinking",
+        "logprob": -11.627785682678223
+      },
+      {
+        "token": "Think",
+        "logprob": -11.690285682678223
+      },
+      {
+        "token": "Con",
+        "logprob": -11.940285682678223
+      },
+      {
+        "token": "Thought",
+        "logprob": -12.127785682678223
+      },
+      {
+        "token": "H",
+        "logprob": -12.252785682678223
+      },
+      {
+        "token": "Looking",
+        "logprob": -12.565285682678223
+      },
+      {
+        "token": "User",
+        "logprob": -12.690285682678223
+      },
+      {
+        "token": "Type",
+        "logprob": -12.752785682678223
+      },
+      {
+        "token": "To",
+        "logprob": -13.127785682678223
+      },
+      {
+        "token": "Reading",
+        "logprob": -13.315285682678223
+      },
+      {
+        "token": "For",
+        "logprob": -13.377785682678223
+      },
+      {
+        "token": "Ah",
+        "logprob": -13.377785682678223
+      },
+      {
+        "token": "Str",
+        "logprob": -13.440285682678223
+      }
+    ]
+  },
+  {
+    "idx": 12,
+    "prompt": "What is 17 multiplied by 23?",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.05511417239904404
+      },
+      {
+        "token": "Thinking",
+        "logprob": -2.930114269256592
+      },
+      {
+        "token": "The",
+        "logprob": -9.680113792419434
+      },
+      {
+        "token": "We",
+        "logprob": -9.930113792419434
+      },
+      {
+        "token": "Thought",
+        "logprob": -10.992613792419434
+      },
+      {
+        "token": "here",
+        "logprob": -11.180113792419434
+      },
+      {
+        "token": "Think",
+        "logprob": -11.242613792419434
+      },
+      {
+        "token": "</think>",
+        "logprob": -11.555113792419434
+      },
+      {
+        "token": "Looking",
+        "logprob": -11.805113792419434
+      },
+      {
+        "token": " thinking",
+        "logprob": -12.367613792419434
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -12.492613792419434
+      },
+      {
+        "token": "\u8fd9\u91cc\u662f",
+        "logprob": -12.617613792419434
+      },
+      {
+        "token": "I",
+        "logprob": -12.805113792419434
+      },
+      {
+        "token": "Let",
+        "logprob": -12.867613792419434
+      },
+      {
+        "token": "Okay",
+        "logprob": -12.930113792419434
+      },
+      {
+        "token": " Here",
+        "logprob": -12.992613792419434
+      },
+      {
+        "token": "thinking",
+        "logprob": -13.055113792419434
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -13.180113792419434
+      },
+      {
+        "token": "Below",
+        "logprob": -13.242613792419434
+      },
+      {
+        "token": "User",
+        "logprob": -13.242613792419434
+      }
+    ]
+  },
+  {
+    "idx": 13,
+    "prompt": "Give the git command to create a new branch.",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.04728035628795624
+      },
+      {
+        "token": "Thinking",
+        "logprob": -3.1722803115844727
+      },
+      {
+        "token": "The",
+        "logprob": -5.672280311584473
+      },
+      {
+        "token": "We",
+        "logprob": -9.109780311584473
+      },
+      {
+        "token": "here",
+        "logprob": -9.297280311584473
+      },
+      {
+        "token": "```",
+        "logprob": -9.797280311584473
+      },
+      {
+        "token": "thinking",
+        "logprob": -10.109780311584473
+      },
+      {
+        "token": "Thought",
+        "logprob": -10.297280311584473
+      },
+      {
+        "token": "thought",
+        "logprob": -10.609780311584473
+      },
+      {
+        "token": "Think",
+        "logprob": -10.672280311584473
+      },
+      {
+        "token": "This",
+        "logprob": -10.672280311584473
+      },
+      {
+        "token": "When",
+        "logprob": -10.734780311584473
+      },
+      {
+        "token": "</think>",
+        "logprob": -10.797280311584473
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -10.859780311584473
+      },
+      {
+        "token": "\u8fd9\u91cc\u662f",
+        "logprob": -10.984780311584473
+      },
+      {
+        "token": "Are",
+        "logprob": -11.234780311584473
+      },
+      {
+        "token": "Let",
+        "logprob": -11.234780311584473
+      },
+      {
+        "token": "To",
+        "logprob": -11.297280311584473
+      },
+      {
+        "token": "For",
+        "logprob": -11.359780311584473
+      },
+      {
+        "token": "Hmm",
+        "logprob": -11.484780311584473
+      }
+    ]
+  },
+  {
+    "idx": 14,
+    "prompt": "Translate to English: \u660e\u65e5\u306e\u5929\u6c17\u306f\u6674\u308c\u3067\u3059\u3002",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.006331859156489372
+      },
+      {
+        "token": "Thinking",
+        "logprob": -5.256331920623779
+      },
+      {
+        "token": "The",
+        "logprob": -7.631331920623779
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -8.006331443786621
+      },
+      {
+        "token": "Hmm",
+        "logprob": -9.506331443786621
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -10.568831443786621
+      },
+      {
+        "token": "User",
+        "logprob": -10.568831443786621
+      },
+      {
+        "token": "Thought",
+        "logprob": -10.881331443786621
+      },
+      {
+        "token": "Okay",
+        "logprob": -11.131331443786621
+      },
+      {
+        "token": "This",
+        "logprob": -11.506331443786621
+      },
+      {
+        "token": "Think",
+        "logprob": -11.756331443786621
+      },
+      {
+        "token": "Consider",
+        "logprob": -11.881331443786621
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -12.006331443786621
+      },
+      {
+        "token": "here",
+        "logprob": -12.068831443786621
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -12.256331443786621
+      },
+      {
+        "token": "With",
+        "logprob": -12.506331443786621
+      },
+      {
+        "token": "HERE",
+        "logprob": -12.506331443786621
+      },
+      {
+        "token": "\u8003\u8651",
+        "logprob": -12.631331443786621
+      },
+      {
+        "token": "First",
+        "logprob": -12.693831443786621
+      },
+      {
+        "token": "We",
+        "logprob": -12.818831443786621
+      }
+    ]
+  },
+  {
+    "idx": 15,
+    "prompt": "Complete: The mitochondria is the powerhouse of the",
+    "top": [
+      {
+        "token": "Here",
+        "logprob": -0.28419962525367737
+      },
+      {
+        "token": "Thinking",
+        "logprob": -1.409199595451355
+      },
+      {
+        "token": "The",
+        "logprob": -6.0341997146606445
+      },
+      {
+        "token": "Okay",
+        "logprob": -8.534199714660645
+      },
+      {
+        "token": "Hmm",
+        "logprob": -9.284199714660645
+      },
+      {
+        "token": " thinking",
+        "logprob": -10.284199714660645
+      },
+      {
+        "token": "For",
+        "logprob": -10.346699714660645
+      },
+      {
+        "token": "\u7528\u6237",
+        "logprob": -10.596699714660645
+      },
+      {
+        "token": "\u55ef",
+        "logprob": -10.659199714660645
+      },
+      {
+        "token": "thinking",
+        "logprob": -10.659199714660645
+      },
+      {
+        "token": "\u601d\u8003",
+        "logprob": -10.971699714660645
+      },
+      {
+        "token": "Wait",
+        "logprob": -11.221699714660645
+      },
+      {
+        "token": "\u8fd9\u91cc",
+        "logprob": -11.284199714660645
+      },
+      {
+        "token": "Looking",
+        "logprob": -11.409199714660645
+      },
+      {
+        "token": "User",
+        "logprob": -11.596699714660645
+      },
+      {
+        "token": "here",
+        "logprob": -11.846699714660645
+      },
+      {
+        "token": "A",
+        "logprob": -11.846699714660645
+      },
+      {
+        "token": "Think",
+        "logprob": -11.909199714660645
+      },
+      {
+        "token": "Ah",
+        "logprob": -11.909199714660645
+      },
+      {
+        "token": "At",
+        "logprob": -11.971699714660645
+      }
+    ]
+  }
+]

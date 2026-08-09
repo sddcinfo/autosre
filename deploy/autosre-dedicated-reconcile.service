@@ -1,0 +1,32 @@
+# autosre dedicated-mode boot reconciler (--user unit).
+#
+# Re-asserts the durable dedicated/shared latch on boot. There is deliberately
+# NO ExecStop=down: a reboot must PRESERVE dedicated mode (plan P1 #7) - turning
+# reboot into an implicit shared-restore (running helm/kubectl during shutdown)
+# is exactly what we avoid. Only an explicit operator `autosre dedicated down`
+# restores shared mode.
+#
+# Install (operator):
+# cp autosre-dedicated-reconcile.service ~/.config/systemd/user/
+# systemctl --user daemon-reload
+# systemctl --user enable autosre-dedicated-reconcile.service
+# autoswe.service should gain: After=autosre-dedicated-reconcile.service
+# and an idempotent ExecStartPre that asserts dedicated mode is up + vLLM healthy
+# (it must NOT toggle mode itself).
+
+[Unit]
+Description=Reconcile autosre dedicated/shared mode on boot (autoswe coding loop)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# autosre is on the operator PATH (~/.local/bin/autosre). `reconcile` reads the
+# latch and idempotently re-applies the desired mode; it tolerates a not-yet-ready
+# k3s (returns non-fatal) so a slow control-plane boot doesn't wedge the unit.
+ExecStart=%h/.local/bin/autosre dedicated reconcile
+# NO ExecStop - see header.
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "autosre.codexProxy.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.codexProxy.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.codexProxy.type }}
+  {{- with .Values.service.codexProxy.clusterIP }}
+  # Pinned ClusterIP (static registry, see values.yaml). Empty = dynamic.
+  clusterIP: {{ . }}
+  {{- end }}
+  ports:
+    - port: {{ .Values.service.codexProxy.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "autosre.codexProxy.selectorLabels" . | nindent 4 }}

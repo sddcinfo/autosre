@@ -1,0 +1,15 @@
+# autosre GPU clock-lock wrapper - NOPASSWD grant for the perf gate.
+#
+# Grants delladmin the ability to run ONLY the autosre-gpu-clock wrapper. The
+# wrapper is the security boundary: it validates the MHz argument and only ever
+# invokes `nvidia-smi --id=0` with fixed -pm/-lgc/-rgc flags. Sudoers itself
+# grants NO direct `nvidia-smi` access, so there is no `nvidia-smi -lgc *`
+# wildcard surface. The `lock *` wildcard below is on the wrapper's own arg,
+# which the wrapper re-validates as a bare integer in range.
+#
+# Install: /etc/sudoers.d/autosre-gpu-clock  (owner root:root, mode 0440)
+# Validate: sudo visudo -cf /etc/sudoers.d/autosre-gpu-clock
+#
+# Without this file installed, `autosre perf run` still works: it records
+# gpu_clock_locked=false and benchmarks unlocked.
+delladmin ALL=(root) NOPASSWD: /usr/local/sbin/autosre-gpu-clock persist, /usr/local/sbin/autosre-gpu-clock reset, /usr/local/sbin/autosre-gpu-clock lock *

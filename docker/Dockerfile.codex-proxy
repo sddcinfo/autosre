@@ -1,0 +1,11 @@
+FROM python:3.14-slim
+WORKDIR /app
+# Explicit allowlist, never `COPY . .`: this image is published to PUBLIC ghcr,
+# and a repo-root context can carry untracked local files (.env secrets,
+# workspace/, .claude/) into a public layer. The proxy needs only the package
+# and its build metadata.
+COPY pyproject.toml ./
+COPY autosre/ autosre/
+RUN pip install --no-cache-dir -e '.'
+EXPOSE 8012
+CMD ["python", "-m", "autosre.backends.codex_proxy"]

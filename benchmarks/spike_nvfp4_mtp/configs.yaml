@@ -1,0 +1,209 @@
+# Reusable challenger registry for the vLLM spike harness.
+#
+# The next spike is a DATA change here, not a code change: add an entry under
+# `configs:` naming an image + model + quantization (+ any overrides), then run
+#   python run_spike.py vacate
+#   python run_spike.py run --config <your-new-key>
+#   python run_spike.py restore   # or: promote ...
+#
+# All challengers run SINGLE-TENANT (dedicated mode): the arg template deliberately
+# omits --scheduling-policy=priority and the preempt patch (nothing to preempt with one
+# tenant), mirroring helm/autosre/values-coding.yaml. `{util}` comes from --util or the
+# per-config / default value below.
+
+defaults:
+  util: "0.78" # 0.92 swap-killed the box; 0.78 leaves ~18 GB headroom single-tenant
+  max_model_len: "262144"
+  max_num_seqs: "4"
+  max_num_batched_tokens: "4096"
+  kv_cache_dtype: fp8
+  attention_backend: flashinfer
+  mem_limit: "126Gi" # unified memory: the GPU util reservation counts against the cgroup
+  # Shared arg tail appended to every challenger (single-tenant, no priority/preempt).
+  base_args:
+    - "--enable-auto-tool-choice"
+    - "--tool-call-parser=qwen3_coder"
+    - "--reasoning-parser=qwen3"
+    - "--enable-prefix-caching"
+    - "--enable-chunked-prefill"
+    - "--load-format=fastsafetensors"
+  env:
+    VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+    CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+    VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+    # vLLM 0.24.0 selects the DeepGEMM FP8 MoE backend for qwen3_5_moe on Blackwell,
+    # whose E8M0 scale-factor layout crashes on sm_121 ("Unknown SF transformation",
+    # deepgemm layout.hpp:59). Force it off -> flashinfer/cutlass/triton MoE instead.
+    VLLM_USE_DEEP_GEMM: "0"
+    # Stock 0.24.0 wrongly reports sm_121 as CUTLASS-block-FP8-capable and mis-groups it
+    # with sm_120, so the dense/attention block-FP8 linear crashes (cutlass_gemm_caller
+    # Error Internal, vllm#43367). Disabling that kernel class routes to Triton (the
+    # upstream-native equivalent of the 0.22.0 image's downstream "[SM121] FP8 fix").
+    # Harmless for NVFP4 (its experts use NVFP4 kernels; FP8 attention uses flashinfer).
+    VLLM_DISABLED_KERNELS: CutlassFp8BlockScaledMMKernel
+  images:
+    "0.24": "vllm/vllm-openai:v0.24.0-aarch64-cu129-ubuntu2404"
+    # 0.22.0 by manifest digest (cached, = :latest today), for a reproducible control.
+    "0.22": "vllm/vllm-openai@sha256:0fec7ec5f3e6bc168e54899935fb0557da908a4832a1dbc88e2debcf2f889416"
+    # v0.25.1-aarch64-cu129-ubuntu2404, pinned by manifest digest.
+    "0.25": "vllm/vllm-openai@sha256:4a5877d47db724eb19324d464992a21de2718fe4ba39e910354dc1be64e4a1dd"
+  models:
+    fp8: "Qwen/Qwen3.6-35B-A3B-FP8"
+    nvfp4: "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    # poolside/Laguna-S-2.1-NVFP4 @ 2026-07-22, pinned to the exact snapshot commit.
+    laguna_nvfp4: "/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843"
+
+configs:
+  # Primary quantization control for NVFP4 (same image) + dedicated FP8 reference.
+  fp8_0.24:
+    image: "0.24"
+    model: fp8
+    quantization: fp8
+
+  # Image-delta reference ("vLLM 0.21 regression" re-test, forward).
+  fp8_0.22:
+    image: "0.22"
+    model: fp8
+    quantization: fp8
+
+  # Headline. Omit --quantization: vLLM auto-detects the MIXED_PRECISION NVFP4 config
+  # (an explicit flag can mis-dispatch the kernel).
+  nvfp4_0.24:
+    image: "0.24"
+    model: nvfp4
+    quantization: "" # empty => flag omitted
+
+  # MoE-backend A/B at the production dedicated shape (seqs 8 / batched 16384,
+  # mirroring values-coding.yaml). Same model and auto-detected quant in all three;
+  # the ONLY variable is --moe-backend, so any delta is attributable to the backend.
+  # sm_121 lacks the tcgen05 tensor cores the native FP4 path needs and research
+  # measured native ~16% SLOWER than MARLIN aggregate (vllm#43906) - but that number
+  # is decode-weighted, and MARLIN's weight-only dequant taxes prefill most, so
+  # measure the prefill-heavy ingest shape too before concluding.
+  nvfp4_marlin_explicit:
+    image: "0.24"
+    model: nvfp4
+    quantization: ""
+    max_num_seqs: "8"
+    max_num_batched_tokens: "16384"
+    extra_args:
+      - "--moe-backend"
+      - "marlin"
+
+  nvfp4_flashinfer:
+    image: "0.24"
+    model: nvfp4
+    quantization: ""
+    max_num_seqs: "8"
+    max_num_batched_tokens: "16384"
+    extra_args:
+      - "--moe-backend"
+      - "flashinfer"
+    env:
+      FLASHINFER_CUDA_ARCH_LIST: "12.1f"
+      FLASHINFER_FORCE_SM: "121"
+
+  nvfp4_cutlass:
+    image: "0.24"
+    model: nvfp4
+    quantization: ""
+    max_num_seqs: "8"
+    max_num_batched_tokens: "16384"
+    extra_args:
+      - "--moe-backend"
+      - "cutlass"
+    env:
+      FLASHINFER_CUDA_ARCH_LIST: "12.1f"
+      FLASHINFER_FORCE_SM: "121"
+
+  # Forced-quant control, kept a SEPARATE variable from the backend A/B above:
+  # what does an explicit modelopt_fp4 dispatch cost vs the auto-detected
+  # modelopt_mixed path the production recipe uses?
+  nvfp4_native_quant:
+    image: "0.24"
+    model: nvfp4
+    quantization: modelopt_fp4
+    max_num_seqs: "8"
+    max_num_batched_tokens: "16384"
+
+  # MTP functional/quality smoke, NON-PERFORMANCE. Eager (no cudagraph capture = the
+  # documented safe variant), reduced context/slots, low util + a hard pod mem limit so
+  # any overrun is a CONTAINED pod OOM-kill, not the host hang the plain cudagraph path
+  # triggered before.
+  mtp_0.24:
+    image: "0.24"
+    model: fp8
+    quantization: fp8
+    util: "0.55"
+    max_model_len: "32768"
+    max_num_seqs: "2"
+    mem_limit: "96Gi"
+    extra_args:
+      - "--enforce-eager"
+      - "--speculative-config"
+      - '{"method":"qwen3_next_mtp","num_speculative_tokens":1}'
+
+  # Laguna-S-2.1-NVFP4 (poolside) MoE-backend A/B on vLLM 0.25.1. util/model_len/seqs/kv/
+  # attention inherit defaults (0.78 / 262144 / 4 / fp8 / flashinfer). override_args swaps
+  # the qwen3 tool-call/reasoning parsers in base_args for poolside's own, deterministically
+  # (not by argparse last-wins). accepted_moe_backend gates the A/B: the campaign aborts if
+  # the boot log shows a silent fallback off the requested --moe-backend. The
+  # --override-generation-config JSON is a vendor sampling requirement (exact values).
+  laguna_nvfp4_0.25_marlin:
+    image: "0.25"
+    model: laguna_nvfp4
+    quantization: "" # auto-detect the NVFP4 mixed-precision config
+    accepted_moe_backend: marlin
+    extra_args:
+      - "--moe-backend"
+      - "marlin"
+      - "--override-generation-config"
+      - '{"temperature":0.7,"top_p":0.95,"top_k":20}'
+    override_args:
+      "--tool-call-parser": poolside_v1
+      "--reasoning-parser": poolside_v1
+    env:
+      MAX_JOBS: "4"
+      CUTE_DSL_ARCH: "sm_121a"
+
+  laguna_nvfp4_0.25_flashinfer:
+    image: "0.25"
+    model: laguna_nvfp4
+    quantization: ""
+    accepted_moe_backend: flashinfer
+    extra_args:
+      # 0.25.1 split the flashinfer choice; cutedsl is the JIT path that compiles
+      # for sm_121a (CUTE_DSL_ARCH below). Plain "flashinfer" is not a valid choice.
+      - "--moe-backend"
+      - "flashinfer_cutedsl"
+      - "--override-generation-config"
+      - '{"temperature":0.7,"top_p":0.95,"top_k":20}'
+    override_args:
+      "--tool-call-parser": poolside_v1
+      "--reasoning-parser": poolside_v1
+    env:
+      MAX_JOBS: "4"
+      CUTE_DSL_ARCH: "sm_121a"
+      FLASHINFER_CUDA_ARCH_LIST: "12.1f"
+      FLASHINFER_FORCE_SM: "121"
+
+  # Phase-4 (speculative decoding) only, NOT part of the backend A/B: the winner base
+  # plus poolside's DFlash drafter. Kept here so phase 4 stays a data change, not code.
+  laguna_nvfp4_0.25_dflash:
+    image: "0.25"
+    model: laguna_nvfp4
+    quantization: ""
+    accepted_moe_backend: triton
+    extra_args:
+      - "--moe-backend"
+      - "triton"
+      - "--override-generation-config"
+      - '{"temperature":0.7,"top_p":0.95,"top_k":20}'
+      - "--speculative-config"
+      - '{"model":"/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-DFlash-NVFP4/snapshots/723794750422b3efbf3a7b3af76dffb4ba035943","num_speculative_tokens":7,"method":"dflash"}'
+    override_args:
+      "--tool-call-parser": poolside_v1
+      "--reasoning-parser": poolside_v1
+    env:
+      MAX_JOBS: "4"
+      CUTE_DSL_ARCH: "sm_121a"

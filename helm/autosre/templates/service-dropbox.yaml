@@ -1,0 +1,31 @@
+{{- if .Values.dropbox.enabled }}
+# NodePort for operator-facing access on the appliance LAN.
+# Previously dropbox-sniff.service was bound to host 0.0.0.0:8443.
+# Operators now reach the proxy at https://<host>:{{ .Values.dropbox.nodePort }}/
+# (a one-off URL change, documented in the migration PR).
+# No Service is created for the filebrowser sidecar: it binds 127.0.0.1 inside
+# the pod, and that loopback is the only thing keeping the noauth backend
+# private. See autosre/dropbox/state_init.py: --auth.method=noauth.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "autosre.dropbox.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.dropbox.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  {{- with .Values.service.dropbox.clusterIP }}
+  # Pinned ClusterIP (static registry, see values.yaml). The Service stays
+  # NodePort for LAN-operator access; the pin is for registry tidiness only.
+  clusterIP: {{ . }}
+  {{- end }}
+  selector:
+    {{- include "autosre.dropbox.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: https
+      port: {{ .Values.dropbox.listenPort }}
+      targetPort: {{ .Values.dropbox.listenPort }}
+      nodePort: {{ .Values.dropbox.nodePort }}
+      protocol: TCP
+{{- end }}

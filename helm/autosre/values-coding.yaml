@@ -1,0 +1,63 @@
+# autosre coding-only overlay - DEDICATED-mode profile for the autoswe loop.
+#
+# Apply alongside the base values (order matters; this wins):
+# helm upgrade autosre -n autosre -f values.yaml -f values-coding.yaml
+# Driven by `autosre dedicated up` (which also scales meeting-scribe to 0 and
+# gates on rollout + /v1/models readiness). Restore with `autosre dedicated down`
+# (re-applies base values, scales scribe back).
+#
+# Premise: the GB10 is fully dedicated to autoswe - meeting-scribe is scaled to 0,
+# so there is exactly ONE GPU tenant and NO translate workload to protect.
+# Therefore: reclaim scribe's headroom, compress the KV cache, drop priority
+# preemption. Model + image + env are INHERITED from values.yaml (Qwen/Qwen3.6-
+# 35B-A3B-FP8, digest-pinned vLLM 0.22.0, quantization=fp8); this overlay only
+# overrides the dedicated knobs below. Hypotheses below are seeded
+# from the docker-compose vllm_kv_ab_2026-05-07 campaign and must be RE-CONFIRMED
+# under k3s before a baseline is trusted (plan verification §8).
+#
+# NOTE: extraArgs is a LIST - a Helm `-f` overlay REPLACES it wholesale (no merge),
+# so the full coding set is restated here, identical to base MINUS
+# `--scheduling-policy=priority` (moot with one workload + preempt disabled).
+
+vllm:
+  model:
+    # gpu_memory_utilization is THE memory lever (per the KV campaign). UNIFIED
+    # MEMORY: the 128 GB is shared host+GPU, so this fraction eats host RAM directly.
+    # Base 0.70 leaves ~17 GB for OS WITH scribe running. With scribe at 0 replicas
+    # we reclaim its ~17 GB reservation: 0.70 -> 0.78 gives vLLM ~95 GB (+13 GB KV)
+    # while preserving the SAME ~25 GB host headroom as proven-stable shared mode.
+    # 0.92 (~112 GB) was a discrete-GPU value: it starved the host to ~240 MB and
+    # hard-swapped the box (2026-06-07). Do NOT push higher without measuring the
+    # KV knee via `autosre perf run --saturate-slots` - the loop is K=1 sequential,
+    # so extra KV sits idle while host headroom is what keeps the box alive.
+    gpuMemoryUtilization: "0.78"
+    # fp8 KV-cache compression: ~halves KV bytes/token (validated stable + BLEU-positive
+    # on current vllm/vllm-openai). Base already fp8; restated for clarity.
+    kvCacheDtype: fp8
+    # Cutover ships K=1 sequential, so the loop won't consume many slots yet; 8 gives
+    # headroom over the old contention-era floor of 4. Sweep 8/16/24/32 with
+    # `autosre perf run --saturate-slots --saturate-concurrency=<K>` to find the knee
+    # before raising (part of the deferred parallel-iteration phase).
+    maxNumSeqs: 8
+    # The 4096 cap existed only to stop a big coding prefill stalling live translate
+    # decode streams; with no translate, raise it for prefill throughput.
+    maxNumBatchedTokens: 16384
+    extraArgs:
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser=qwen3_coder"
+      - "--reasoning-parser=qwen3"
+      - "--enable-prefix-caching"
+      - "--enable-chunked-prefill"
+      - "--load-format=fastsafetensors"
+      # NO --scheduling-policy=priority - single workload, nothing to preempt.
+  # No preempt ConfigMap/mount in dedicated mode → the dedicated `helm upgrade`
+  # needs NO `--set-file vllm.preempt.patchPy=...`.
+  preempt:
+    enabled: false
+  # Dedicated mode scales meeting-scribe to 0, but the Service still RESOLVES
+  # with empty endpoints, so the gate script's DNS-absent skip cannot tell
+  # "no scribe" from "scribe not ready yet". An empty list disables the gate
+  # at render time instead (list overlays REPLACE wholesale, so this fully
+  # empties waitForReady rather than merging with the base one-URL list).
+  startupGate:
+    waitForReady: []

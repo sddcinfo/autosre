@@ -1,0 +1,67 @@
+# Qwen3.6-35B-A3B-NVFP4 - DEDICATED coding-only recipe for the autoswe loop.
+#
+# Documented source-of-truth for the dedicated profile. Under k3s the vLLM
+# Deployment reads helm/autosre/values-coding.yaml (NOT this file); that overlay
+# inherits the model + image + env from helm/autosre/values.yaml (now NVFP4/0.24)
+# and only overrides the dedicated knobs. This recipe drives any non-k3s path and
+# is kept in sync with the overlay by tests/test_coding_recipe_drift.py.
+#
+# Premise: the GB10 is fully dedicated to autoswe - meeting-scribe scaled to 0,
+# ONE GPU tenant, NO translate workload. So reclaim headroom, compress KV, drop
+# priority preemption. Model promoted to NVFP4 in lockstep with the shared recipe
+# (2026-07-01): same 35B checkpoint, NVFP4 experts + FP8 attention, quality on par
+# to slightly better than FP8 with more weight budget freed for KV.
+
+model_key: qwen3.6-nvfp4-coding
+model_id: nvidia/Qwen3.6-35B-A3B-NVFP4
+short_name: Qwen3.6-35B-NVFP4 (coding-dedicated)
+description: "Qwen3.6 NVFP4 - dedicated coding profile (autoswe)"
+
+# Image is managed in helm/autosre/values.yaml (images.vllm); not pinned here to
+# avoid a second source of truth. The dedicated profile changes only vLLM flags.
+
+mode: solo
+tensor_parallel: 1
+max_model_len: 262144
+
+# Dedicated-mode deltas vs the production recipe:
+gpu_memory_utilization: 0.78      # safe headroom; 0.92 swap-killed the box, matches values-coding.yaml
+max_num_seqs: 8                   # K=1 cutover; sweep 8/16/24/32 to find the knee before raising
+max_num_batched_tokens: 16384     # no live translate decode to protect → raise for prefill throughput
+
+kv_cache_dtype: fp8               # KV compression (validated stable + BLEU-positive)
+# Empty: vLLM auto-detects modelopt_mixed from the NVFP4 checkpoint. Do NOT set fp8.
+quantization: ""
+
+attention_backend: flashinfer     # REQUIRED on GB10 SM121 (NVIDIA forum 366822)
+
+extra_args:
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser=qwen3_coder"
+  - "--reasoning-parser=qwen3"
+  - "--enable-prefix-caching"
+  - "--enable-chunked-prefill"
+  - "--load-format=fastsafetensors"
+  # NO --scheduling-policy=priority - single workload, nothing to preempt.
+
+# SM121 hardening env, inherited from base values.yaml. VLLM_USE_DEEP_GEMM=0 is
+# required on the stock 0.24.0 image (DeepGEMM FP8-MoE crashes on GB10).
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+  VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+  VLLM_USE_DEEP_GEMM: "0"
+
+# preempt monkeypatch DISABLED in dedicated mode (no translate to protect).
+preempt:
+  enabled: false
+
+capabilities:
+  tool_calling: true
+  reasoning: true
+  multimodal: false
+  max_context: 262144
+  active_params: "3B"
+  total_params: "35B"
+
+best_for: "Qwen3.6 NVFP4 - dedicated autoswe coding loop (no translate co-tenant)"

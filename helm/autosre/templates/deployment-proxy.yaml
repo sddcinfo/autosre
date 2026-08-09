@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "autosre.proxy.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.proxy.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.proxy.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "autosre.proxy.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "autosre.proxy.selectorLabels" . | nindent 8 }}
+    spec:
+      securityContext:
+        runAsUser: {{ .Values.proxy.runAsUser }}
+        runAsGroup: {{ .Values.proxy.runAsGroup }}
+        fsGroup: {{ .Values.proxy.fsGroup }}
+      initContainers:
+        # The request-log hostPath (DirectoryOrCreate) lands root:root, and
+        # fsGroup does NOT chown hostPath volumes - so the unprivileged proxy
+        # (runAsUser) hits EACCES on proxy-requests.jsonl on a fresh appliance,
+        # especially a delladmin box whose uid != 1000. Provision + hand off as
+        # root (mirrors the dropbox deployment's mark-k3s-managed initContainer).
+        - name: chown-request-log
+          image: "{{ include "autosre.image" .Values.images.proxy }}"
+          imagePullPolicy: {{ .Values.images.proxy.pullPolicy }}
+          securityContext:
+            runAsUser: 0
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              D={{ .Values.proxy.requestLogDir }}
+              mkdir -p "$D"
+              chown -R {{ .Values.proxy.runAsUser }}:{{ .Values.proxy.fsGroup }} "$D"
+          volumeMounts:
+            - name: request-log
+              mountPath: {{ .Values.proxy.requestLogDir }}
+      containers:
+        - name: autosre-proxy
+          image: "{{ include "autosre.image" .Values.images.proxy }}"
+          imagePullPolicy: {{ .Values.images.proxy.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.proxy.port }}
+              name: http
+              protocol: TCP
+          command:
+            - python
+            - -m
+            - autosre.backends.anthropic_proxy
+            - {{ .Values.proxy.port | quote }}
+            - "http://{{ .Release.Name }}-vllm-local:{{ .Values.vllm.port }}"
+          env:
+            - name: PROXY_HOST
+              value: "0.0.0.0"
+            # Write the request log to a host-mounted dir so host-side
+            # `autosre watch` can read it; without this the pod logs
+            # in-container and the TUI's Recent Requests pane goes stale.
+            - name: AUTOSRE_PROXY_LOG_PATH
+              value: {{ printf "%s/proxy-requests.jsonl" .Values.proxy.requestLogDir | quote }}
+          volumeMounts:
+            - name: request-log
+              mountPath: {{ .Values.proxy.requestLogDir }}
+          resources:
+            {{- toYaml .Values.proxy.resources | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.proxy.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.proxy.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+      volumes:
+        - name: request-log
+          hostPath:
+            path: {{ .Values.proxy.requestLogDir }}
+            type: DirectoryOrCreate  # self-provision on a fresh appliance

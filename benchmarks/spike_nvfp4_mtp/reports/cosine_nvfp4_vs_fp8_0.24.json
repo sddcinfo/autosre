@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "n": 16,
+    "cosine_mean": 0.8389636527163983,
+    "cosine_min": 0.774555219957414,
+    "argmax_agreement": 1.0
+  },
+  "per_prompt": [
+    {
+      "idx": 0,
+      "cosine": 0.8941874447595044,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 1,
+      "cosine": 0.8756476174906752,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 2,
+      "cosine": 0.8689026892795443,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 3,
+      "cosine": 0.774555219957414,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 4,
+      "cosine": 0.787686446459954,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 5,
+      "cosine": 0.8687430850460117,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 6,
+      "cosine": 0.7856264069598468,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 7,
+      "cosine": 0.8197824226437189,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 8,
+      "cosine": 0.8504158945643561,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 9,
+      "cosine": 0.8656594530852306,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 10,
+      "cosine": 0.9170491333494363,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 11,
+      "cosine": 0.8329464355434307,
+      "argmax_match": true,
+      "ref_tok": "Thinking",
+      "cand_tok": "Thinking"
+    },
+    {
+      "idx": 12,
+      "cosine": 0.7897504197501697,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 13,
+      "cosine": 0.8894988095992625,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 14,
+      "cosine": 0.800393235880186,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    },
+    {
+      "idx": 15,
+      "cosine": 0.8025737290936305,
+      "argmax_match": true,
+      "ref_tok": "Here",
+      "cand_tok": "Here"
+    }
+  ]
+}

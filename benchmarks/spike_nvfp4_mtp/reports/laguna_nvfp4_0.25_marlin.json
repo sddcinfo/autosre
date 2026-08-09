@@ -1,0 +1,74 @@
+{
+  "config": "laguna_nvfp4_0.25_marlin",
+  "util": "(default)",
+  "image": "vllm/vllm-openai@sha256:4a5877d47db724eb19324d464992a21de2718fe4ba39e910354dc1be64e4a1dd",
+  "model_id": "/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843",
+  "args": [
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--kv-cache-dtype",
+    "fp8",
+    "--max-num-seqs",
+    "4",
+    "--max-num-batched-tokens",
+    "4096",
+    "--attention-backend",
+    "flashinfer",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser=poolside_v1",
+    "--reasoning-parser=poolside_v1",
+    "--enable-prefix-caching",
+    "--enable-chunked-prefill",
+    "--load-format=fastsafetensors",
+    "--moe-backend",
+    "marlin",
+    "--override-generation-config",
+    "{\"temperature\":0.7,\"top_p\":0.95,\"top_k\":20}"
+  ],
+  "pre_host": {
+    "mem_available_gb": 36.61,
+    "swap_used_gb": 4.15,
+    "load1": 0.8
+  },
+  "accepted_moe_backend": "marlin",
+  "campaign": true,
+  "cluster_ip": "10.105.219.203",
+  "ready": true,
+  "memory": {
+    "model_weights_gib": null,
+    "available_kv_gib": 23.47,
+    "kv_cache_tokens": 973964.0,
+    "max_concurrency": 3.72
+  },
+  "fp4_nan": false,
+  "lm_head_ok": true,
+  "backends": {
+    "moe_backend": "marlin",
+    "evidence": [
+      "(APIServer pid=1) INFO 07-23 19:47:01 [api_utils.py:273] non-default args: {'model_tag': '/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843', 'enable_auto_tool_choice': True, 'tool_call_parser': 'poolside_v1', 'host': '0.0.0.0', 'port': 8015, 'model': '/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843', 'max_model_len': 262144, 'override_generation_config': {'temperature': 0.7, 'top_p': 0.95, 'top_k': 20}, 'load_format': 'fastsafetensors', 'attention_backend': 'flashinfer', 'reasoning_parser': 'poolside_v1', 'gpu_memory_utilization': 0.78, 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 4, 'enable_chunked_prefill': True, 'moe_backend': 'marlin'}",
+      "(EngineCore pid=165) INFO 07-23 19:47:15 [core.py:114] Initializing a V1 LLM engine (v0.25.1) with config: model='/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=fastsafetensors, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=fp8, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='poolside_v1', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 8, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, moe_backend='marlin', linear_backend='auto')",
+      "(EngineCore pid=165) INFO 07-23 19:47:17 [nvfp4.py:239] Using 'MARLIN' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].",
+      "(EngineCore pid=165) INFO 07-23 19:47:46 [nvfp4.py:543] Using MoEPrepareAndFinalizeNoDPEPModular",
+      "(EngineCore pid=165) INFO 07-23 19:47:17 [cuda.py:416] Using AttentionBackendEnum.FLASHINFER backend.",
+      "(EngineCore pid=165) WARNING 07-23 19:47:45 [marlin_utils_fp4.py:321] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.",
+      "(EngineCore pid=165) INFO 07-23 19:48:06 [backends.py:1089] Using cache directory: /root/.cache/vllm/torch_compile_cache/013e97d746/rank_0_0/backbone for vLLM's torch.compile"
+    ]
+  },
+  "log_tail": " 07-23 19:48:51 [launcher.py:46] Route: /tokenize, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /detokenize, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/models, Methods: GET\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /ping, Methods: GET\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /ping, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /invocations, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/chat/completions, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/responses, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/completions, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/messages, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /generative_scoring, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/completions/render, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=1) INFO 07-23 19:48:51 [launcher.py:46] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=1) INFO:     Started server process [1]\n(APIServer pid=1) INFO:     Waiting for application startup.\n(APIServer pid=1) INFO:     Application startup complete.\n(APIServer pid=1) INFO:     10.244.1.1:54676 - \"GET /health HTTP/1.1\" 200 OK\n(APIServer pid=1) INFO:     10.244.1.1:57080 - \"GET /health HTTP/1.1\" 200 OK\n(APIServer pid=1) INFO:     10.244.1.1:3155 - \"GET /health HTTP/1.1\" 200 OK",
+  "steady_host": {
+    "mem_available_gb": 16.6,
+    "swap_used_gb": 4.98,
+    "load1": 2.86
+  },
+  "served_model_id": "/root/.cache/huggingface/hub/models--poolside--Laguna-S-2.1-NVFP4/snapshots/07614121b31898586430f189d27a25a0be310843",
+  "ok": true,
+  "finished_host": {
+    "mem_available_gb": 16.5,
+    "swap_used_gb": 4.96,
+    "load1": 0.89
+  }
+}

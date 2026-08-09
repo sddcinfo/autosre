@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "autosre.browser.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.browser.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.browser.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "autosre.browser.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "autosre.browser.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: browser
+          image: "{{ include "autosre.image" .Values.images.browser }}"
+          imagePullPolicy: {{ .Values.images.browser.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.browser.port }}
+              name: http
+              protocol: TCP
+          env:
+            - name: PORT
+              value: {{ .Values.browser.port | quote }}
+            - name: CONCURRENT
+              value: "4"
+            - name: TIMEOUT
+              value: "30000"
+            - name: RECORDING_PATH
+              value: /recordings
+          volumeMounts:
+            - name: recordings
+              mountPath: /recordings
+          resources:
+            {{- toYaml .Values.browser.resources | nindent 12 }}
+          livenessProbe:
+            tcpSocket:
+              port: {{ .Values.browser.port }}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            tcpSocket:
+              port: {{ .Values.browser.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+      volumes:
+        - name: recordings
+          {{- if .Values.browser.recordingHostPath }}
+          hostPath:
+            path: {{ .Values.browser.recordingHostPath | quote }}
+            type: DirectoryOrCreate
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

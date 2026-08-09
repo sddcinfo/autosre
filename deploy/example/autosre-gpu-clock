@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# autosre-gpu-clock - minimal privileged wrapper for GPU application-clock
+# locking used by `autosre perf run`. It exists so the perf gate can pin the
+# graphics clock (floor == ceiling) for reproducible baselines WITHOUT granting
+# broad `nvidia-smi` sudo. It accepts exactly three subcommands and validates
+# the MHz argument as a bare integer within the GPU's supported range before it
+# touches any hardware.
+#
+#   autosre-gpu-clock persist      -> nvidia-smi --id=0 -pm 1
+#   autosre-gpu-clock lock <mhz>   -> nvidia-smi --id=0 -lgc <mhz>,<mhz>
+#   autosre-gpu-clock reset        -> nvidia-smi --id=0 -rgc
+#
+# Install (root-owned; the sudoers drop-in grants only this one path):
+#   sudo install -o root -g root -m 0755 deploy/example/autosre-gpu-clock \
+#       /usr/local/sbin/autosre-gpu-clock
+#   sudo install -o root -g root -m 0440 deploy/example/autosre-gpu-clock.sudoers \
+#       /etc/sudoers.d/autosre-gpu-clock
+#   sudo visudo -cf /etc/sudoers.d/autosre-gpu-clock   # validate
+#
+# GB10 note: the Grace-Blackwell part reports "Supported Clocks : N/A", so the
+# max lockable clock is read from the "Max Clocks / Graphics" line of
+# `nvidia-smi -q -d CLOCK` rather than a discrete supported-clocks list.
+set -euo pipefail
+
+readonly NVIDIA_SMI=/usr/bin/nvidia-smi
+readonly GPU_ID=0
+readonly MIN_MHZ=100
+
+die() {
+  echo "autosre-gpu-clock: $*" >&2
+  exit 1
+}
+
+[[ -x "$NVIDIA_SMI" ]] || die "nvidia-smi not found at $NVIDIA_SMI"
+
+max_graphics_mhz() {
+  # First "Graphics : NNNN MHz" under the "Max Clocks" section header.
+  "$NVIDIA_SMI" --id="$GPU_ID" -q -d CLOCK \
+    | awk '/Max Clocks/{s=1} s && /Graphics/{print $3; exit}'
+}
+
+case "${1:-}" in
+  persist)
+    [[ $# -eq 1 ]] || die "persist takes no arguments"
+    exec "$NVIDIA_SMI" --id="$GPU_ID" -pm 1
+    ;;
+  reset)
+    [[ $# -eq 1 ]] || die "reset takes no arguments"
+    exec "$NVIDIA_SMI" --id="$GPU_ID" -rgc
+    ;;
+  lock)
+    [[ $# -eq 2 ]] || die "usage: autosre-gpu-clock lock <mhz>"
+    mhz=$2
+    [[ "$mhz" =~ ^[0-9]+$ ]] || die "lock requires an integer MHz, got '${mhz}'"
+    max=$(max_graphics_mhz || true)
+    [[ "$max" =~ ^[0-9]+$ ]] || die "could not read max graphics clock from nvidia-smi"
+    ((mhz >= MIN_MHZ && mhz <= max)) || die "mhz ${mhz} outside allowed range [${MIN_MHZ}, ${max}]"
+    exec "$NVIDIA_SMI" --id="$GPU_ID" -lgc "${mhz},${mhz}"
+    ;;
+  *)
+    die "usage: autosre-gpu-clock {persist | lock <mhz> | reset}"
+    ;;
+esac

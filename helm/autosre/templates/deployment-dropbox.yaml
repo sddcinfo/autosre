@@ -1,0 +1,213 @@
+{{- if .Values.dropbox.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "autosre.dropbox.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.dropbox.labels" . | nindent 4 }}
+spec:
+  # Strategy must be Recreate so we never have two filebrowser processes
+  # racing on the SQLite DB during a rollout. The proxy + filebrowser pair
+  # is a stateful coupled service; surge updates are unsafe.
+  strategy:
+    type: Recreate
+  replicas: {{ .Values.dropbox.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "autosre.dropbox.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "autosre.dropbox.selectorLabels" . | nindent 8 }}
+    spec:
+      securityContext:
+        runAsUser: {{ .Values.dropbox.runAsUser }}
+        runAsGroup: {{ .Values.dropbox.runAsGroup }}
+        fsGroup: {{ .Values.dropbox.fsGroup }}
+      initContainers:
+        # Self-provision dropbox state on a fresh appliance, then hand the data
+        # dir to the unprivileged pod user. Runs as root because:
+        # - the hostPath DirectoryOrCreate dir lands root:root and fsGroup does
+        # NOT chown hostPath volumes, so the app containers would hit EACCES;
+        # - the TLS cert/key the proxy loads at startup (proxy.py main →
+        # load_cert_chain) is NOT auto-generated - without it the proxy
+        # crash-loops with FileNotFoundError. The host `autosre dropbox init`
+        # never runs on a k3s-only box, so generate a self-signed cert here
+        # (idempotent; matches state_init.generate_self_signed_cert). The
+        # HMAC proxy-secret IS auto-created by the proxy, so it's not needed.
+        # Also drops the k3s-managed sentinel (see autosre/dropbox/k3s_coord.py).
+        - name: mark-k3s-managed
+          image: "{{ include "autosre.image" .Values.images.proxy }}"
+          imagePullPolicy: {{ .Values.images.proxy.pullPolicy }}
+          securityContext:
+            runAsUser: 0
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              D={{ .Values.dropbox.dataDir }}
+              mkdir -p "$D/tls" "$D/config"
+              if [ ! -f "$D/tls/cert.pem" ] || [ ! -f "$D/tls/key.pem" ]; then
+                openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
+                  -keyout "$D/tls/key.pem" -out "$D/tls/cert.pem" \
+                  -subj "/CN=$(hostname)" \
+                  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+                chmod 600 "$D/tls/key.pem"; chmod 644 "$D/tls/cert.pem"
+              fi
+              chown -R {{ .Values.dropbox.runAsUser }}:{{ .Values.dropbox.fsGroup }} "$D"
+              touch "$D/.k3s-managed"
+          volumeMounts:
+            - name: dropbox-data
+              mountPath: {{ .Values.dropbox.dataDir }}
+        # Initialize the filebrowser DB in noauth mode so the proxy sidecar is
+        # the sole gate. The host `autosre dropbox init` path does this via
+        # state_init.init_filebrowser_db, but that never runs on a k3s-only box,
+        # so without this step a fresh filebrowser auto-creates a default
+        # password-auth DB (its own login wall behind the proxy), contradicting
+        # the noauth posture the filebrowser container comment relies on.
+        # Idempotent: skips when the DB already exists. Runs as the unprivileged
+        # pod user (mark-k3s-managed already chowned the data dir).
+        - name: filebrowser-init
+          image: "{{ include "autosre.image" .Values.images.filebrowser }}"
+          imagePullPolicy: {{ .Values.images.filebrowser.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              DB={{ .Values.dropbox.dataDir }}/config/filebrowser.db
+              if [ -f "$DB" ]; then
+                echo "filebrowser DB already present at $DB, skipping init"
+                exit 0
+              fi
+              mkdir -p {{ .Values.dropbox.dataDir }}/config
+              /filebrowser config init -d "$DB"
+              /filebrowser config set -d "$DB" \
+                --address 127.0.0.1 \
+                --port {{ .Values.dropbox.upstreamPort }} \
+                --root {{ .Values.dropbox.dataDir }}/files \
+                --auth.method=noauth \
+                --branding.name ""
+              # noauth maps the session to the first user, so one must exist.
+              # The password is a throwaway: noauth never checks it, and it
+              # travels only through this init argv, not the running service.
+              /filebrowser users add admin "$(head -c 18 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')" \
+                --perm.admin -d "$DB"
+          volumeMounts:
+            - name: dropbox-data
+              mountPath: {{ .Values.dropbox.dataDir }}
+      containers:
+        - name: proxy
+          image: "{{ include "autosre.image" .Values.images.proxy }}"
+          imagePullPolicy: {{ .Values.images.proxy.pullPolicy }}
+          command:
+            - python
+            - -m
+            - autosre.dropbox.proxy
+          env:
+            - name: AUTOSRE_DROPBOX_DATA_DIR
+              value: {{ .Values.dropbox.dataDir | quote }}
+            - name: AUTOSRE_DROPBOX_LISTEN_PORT
+              value: {{ .Values.dropbox.listenPort | quote }}
+            - name: AUTOSRE_DROPBOX_UPSTREAM_PORT
+              value: {{ .Values.dropbox.upstreamPort | quote }}
+            - name: AUTOSRE_DROPBOX_BIND_ADDR
+              value: "0.0.0.0"
+            # Point the config loader at a path under the writable data dir.
+            # The file need not exist (missing TOML is ignored) - this just
+            # prevents DropboxConfig.load() from trying to create ~/.config
+            # under a read-only HOME when running as UID 1000 in-pod.
+            - name: AUTOSRE_DROPBOX_CONFIG_FILE
+              value: {{ printf "%s/dropbox.toml" .Values.dropbox.dataDir | quote }}
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          ports:
+            - containerPort: {{ .Values.dropbox.listenPort }}
+              name: https
+              protocol: TCP
+          volumeMounts:
+            - name: dropbox-data
+              mountPath: {{ .Values.dropbox.dataDir }}
+          # End-to-end probe: walks the public TLS listener, the proxy's
+          # /_health handler, and the loopback HTTP hop to the filebrowser
+          # sidecar. Uses Python urllib (curl is not in the image) and runs
+          # inside the proxy container's net namespace so 127.0.0.1 resolves
+          # to the pod loopback shared with filebrowser.
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - |
+                  import ssl, urllib.request
+                  c = ssl._create_unverified_context()
+                  urllib.request.urlopen(
+                      f"https://127.0.0.1:{{ .Values.dropbox.listenPort }}/_health",
+                      timeout=2,
+                      context=c,
+                  ).read(0)
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - |
+                  import ssl, urllib.request
+                  c = ssl._create_unverified_context()
+                  urllib.request.urlopen(
+                      f"https://127.0.0.1:{{ .Values.dropbox.listenPort }}/_health",
+                      timeout=3,
+                      context=c,
+                  ).read(0)
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.dropbox.resources.proxy | nindent 12 }}
+        - name: filebrowser
+          image: "{{ include "autosre.image" .Values.images.filebrowser }}"
+          imagePullPolicy: {{ .Values.images.filebrowser.pullPolicy }}
+          # Loopback-only - filebrowser is configured with --auth.method=noauth,
+          # so the proxy sidecar is the sole gate. Do NOT bind to 0.0.0.0.
+          args:
+            - "-d"
+            - "{{ .Values.dropbox.dataDir }}/config/filebrowser.db"
+            - "-a"
+            - "127.0.0.1"
+            - "-p"
+            - "{{ .Values.dropbox.upstreamPort }}"
+            - "-r"
+            - "{{ .Values.dropbox.dataDir }}/files"
+          volumeMounts:
+            - name: dropbox-data
+              mountPath: {{ .Values.dropbox.dataDir }}
+          # Cheap binary-alive backstop. End-to-end self-healing comes from
+          # the proxy's /_health exec probe - if filebrowser wedges but its
+          # process stays alive, the proxy probe fails first and kubelet
+          # restarts the whole pod (which is the correct blast radius).
+          livenessProbe:
+            exec:
+              command: ["/filebrowser", "version"]
+            initialDelaySeconds: 10
+            periodSeconds: 60
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.dropbox.resources.filebrowser | nindent 12 }}
+      volumes:
+        - name: dropbox-data
+          hostPath:
+            path: {{ .Values.dropbox.dataDir }}
+            # Self-provision on a fresh appliance - type: Directory requires the
+            # dir to pre-exist and wedges the pod in Init with a FailedMount
+            # ("not a directory"); vllm + every meeting-scribe chart already use
+            # DirectoryOrCreate.
+            type: DirectoryOrCreate
+{{- end }}

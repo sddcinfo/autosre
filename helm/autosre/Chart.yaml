@@ -1,0 +1,14 @@
+apiVersion: v2
+name: autosre
+description: autosre stack on k3s - vLLM + browserless + Anthropic proxy + Codex proxy
+type: application
+version: 0.1.0
+appVersion: "2.0.0"
+kubeVersion: ">= 1.28.0"
+keywords:
+  - autosre
+  - vllm
+  - llm
+  - coding-agent
+  - k3s
+  - gpu

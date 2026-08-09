@@ -1,0 +1,235 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "autosre.vllm.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.vllm.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.vllm.replicaCount }}
+  # The GB10 has ONE GPU and the 35B model claims ~77 GB; two vLLM pods cannot
+  # coexist. Recreate terminates the old pod BEFORE starting the new one so an
+  # upgrade never collides on GPU memory (a rolling update crashes the new pod
+  # in MemorySnapshot.measure() while the old still holds the device).
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "autosre.vllm.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "autosre.vllm.selectorLabels" . | nindent 8 }}
+    spec:
+      runtimeClassName: nvidia
+      # Single-instance guard for the 35B coder (~77 GB of the GB10's one GPU).
+      # The node exposes no nvidia.com/gpu resource (GPU is granted via
+      # NVIDIA_VISIBLE_DEVICES + the nvidia runtimeClass), so we can't gate on a
+      # counted GPU resource - instead forbid two vllm-local pods on the same
+      # node. A second one stays Pending rather than OOMing on GPU memory.
+      # (Belt-and-suspenders with strategy: Recreate + replicas: 1.)
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  {{- include "autosre.vllm.selectorLabels" . | nindent 18 }}
+              topologyKey: kubernetes.io/hostname
+      initContainers:
+        # nvidia-smi readiness is necessary but not sufficient after a host
+        # reboot (cuBLAS GEMM still fails with CUBLAS_STATUS_INTERNAL_ERROR
+        # while nvidia-smi answers), so gate on a real matmul; same gate as
+        # the meeting-scribe GPU backends. First: a broken GPU must surface
+        # immediately, not after a ten minute stagger.
+        - name: cuda-ready
+          image: "{{ include "autosre.image" .Values.images.vllm }}"
+          imagePullPolicy: {{ .Values.images.vllm.pullPolicy }}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Waiting for CUDA cuBLAS to be ready..."
+              until python3 -c "import torch; assert torch.cuda.device_count() > 0; a=torch.randn(1024,1024,device='cuda'); (a@a).sum().item(); torch.cuda.synchronize(); del a; torch.cuda.empty_cache()" >/dev/null 2>&1; do
+                echo "  cuBLAS not ready yet, sleeping 5s..."
+                sleep 5
+              done
+              echo "CUDA cuBLAS ready."
+          env:
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "all"
+            - name: NVIDIA_DISABLE_REQUIRE
+              value: "1"
+        {{- if .Values.vllm.startupGate.waitForReady }}
+        # Cold-boot warmup storm: on 2026-07-08 this pod crashed with an Xid 31
+        # MMU fault, preceded minutes earlier by kernel NV_ERR_NO_MEMORY,
+        # because the 35B's 0.60 gpu-memory-utilization claim loaded at the
+        # same moment as the meeting-scribe GPU backends' own cold loads on
+        # the GB10's unified memory. The approved boot order is ASR first,
+        # then translate, so stagger behind ASR readiness instead of racing
+        # it. Emptied by values-coding.yaml: dedicated mode scales scribe to
+        # zero, so there is no second GPU tenant to stagger behind.
+        - name: stagger-behind-scribe
+          image: "{{ include "autosre.image" .Values.images.vllm }}"
+          imagePullPolicy: {{ .Values.images.vllm.pullPolicy }}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              python3 - <<'EOF'
+              import json
+              import socket
+              import time
+              import urllib.request
+
+              # Inputs arrive as data, never interpolated into the script body.
+              urls = json.loads('''{{ .Values.vllm.startupGate.waitForReady | toJson }}''')
+              deadline_s = {{ int .Values.vllm.startupGate.deadlineSeconds }}
+
+              pending = set(urls)
+              nxdomain_streak = {}
+              start = time.monotonic()
+
+              while True:
+                  if not pending:
+                      print("startup gate satisfied")
+                      break
+                  if time.monotonic() - start >= deadline_s:
+                      print(f"gate deadline hit, proceeding anyway (fail-open): {sorted(pending)}")
+                      break
+                  for url in list(pending):
+                      host = url.split("://", 1)[1].split("/", 1)[0].split(":", 1)[0]
+                      try:
+                          socket.getaddrinfo(host, None)
+                      except socket.gaierror as exc:
+                          if exc.errno == socket.EAI_NONAME:
+                              nxdomain_streak[url] = nxdomain_streak.get(url, 0) + 1
+                              if nxdomain_streak[url] >= 3:
+                                  print(f"{url}: service absent, skipping")
+                                  pending.discard(url)
+                          # EAI_AGAIN or anything else means CoreDNS is not up
+                          # yet, so keep waiting rather than dropping the URL.
+                          continue
+                      nxdomain_streak[url] = 0
+                      try:
+                          with urllib.request.urlopen(url, timeout=5) as resp:
+                              if resp.status == 200:
+                                  pending.discard(url)
+                      except OSError:
+                          continue
+                  if pending:
+                      time.sleep(5)
+              EOF
+          env:
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "all"
+            - name: NVIDIA_DISABLE_REQUIRE
+              value: "1"
+        {{- end }}
+      containers:
+        - name: vllm-local
+          image: "{{ include "autosre.image" .Values.images.vllm }}"
+          imagePullPolicy: {{ .Values.images.vllm.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.vllm.port }}
+              name: http
+              protocol: TCP
+          args:
+            - {{ .Values.vllm.model.id | quote }}
+            - --host
+            - "0.0.0.0"
+            - --port
+            - {{ .Values.vllm.port | quote }}
+            - --tensor-parallel-size
+            - "1"
+            - --max-model-len
+            - {{ .Values.vllm.model.maxModelLen | quote }}
+            - --gpu-memory-utilization
+            - {{ .Values.vllm.model.gpuMemoryUtilization | quote }}
+            - --kv-cache-dtype
+            - {{ .Values.vllm.model.kvCacheDtype | quote }}
+            {{- if .Values.vllm.model.quantization }}
+            # Omit for checkpoints with baked-in quant config (NVFP4,
+            # compressed-tensors FP8-Dynamic): vLLM auto-detects from the
+            # checkpoint and an explicit flag can mis-dispatch the kernel.
+            - --quantization
+            - {{ .Values.vllm.model.quantization | quote }}
+            {{- end }}
+            - --max-num-seqs
+            - {{ .Values.vllm.model.maxNumSeqs | quote }}
+            - --max-num-batched-tokens
+            - {{ .Values.vllm.model.maxNumBatchedTokens | quote }}
+            {{- if .Values.vllm.model.attentionBackend }}
+            # Omit for architectures flashinfer cannot serve (Gemma 4's
+            # heterogeneous head dims): vLLM's oracle then picks the backend.
+            - --attention-backend
+            - {{ .Values.vllm.model.attentionBackend | quote }}
+            {{- end }}
+            {{- range .Values.vllm.model.extraArgs }}
+            - {{ . | quote }}
+            {{- end }}
+          env:
+            {{- range $k, $v := .Values.vllm.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+            # MANDATORY 100%-offline enforcement - appended AFTER the user env so
+            # these always win (kubelet uses the last entry for a duplicate name).
+            # k3s is the only runtime now (the docker _build_runtime_env path is
+            # retired), so the chart is the single source of truth for offline
+            # mode: it must be impossible to drift online via values/recipe env.
+            # HF_HUB_CACHE matches the hf-cache mountPath (/root/.cache/huggingface),
+            # NOT the host path - the hub lives at <mount>/hub inside the container.
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_HUB_CACHE
+              value: /root/.cache/huggingface/hub
+          resources:
+            {{- toYaml .Values.vllm.resources | nindent 12 }}
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /root/.cache/huggingface
+            - name: shm
+              mountPath: /dev/shm
+            {{- if .Values.vllm.preempt.enabled }}
+            # Priority-preemption patch: the .py on sys.path + a .pth in the
+            # image's site-packages so CPython auto-imports it at startup.
+            # subPath file mounts overlay single files without hiding the dir.
+            - name: preempt-patch
+              mountPath: {{ .Values.vllm.preempt.pyDir }}/vllm_priority_preempt.py
+              subPath: vllm_priority_preempt.py
+              readOnly: true
+            - name: preempt-patch
+              mountPath: {{ .Values.vllm.preempt.sitePackagesDir }}/vllm_priority_preempt.pth
+              subPath: vllm_priority_preempt.pth
+              readOnly: true
+            {{- end }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.vllm.port }}
+            initialDelaySeconds: 120
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 40
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.vllm.port }}
+            initialDelaySeconds: 120
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 40
+      volumes:
+        - name: hf-cache
+          hostPath:
+            path: {{ .Values.huggingface.hostPath }}
+            type: DirectoryOrCreate
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ .Values.shmSize }}
+        {{- if .Values.vllm.preempt.enabled }}
+        - name: preempt-patch
+          configMap:
+            name: {{ include "autosre.vllm.name" . }}-preempt
+        {{- end }}

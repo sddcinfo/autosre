@@ -1,0 +1,13 @@
+autosre is deployed in k3s.
+
+All four components run as pods in namespace {{ .Release.Namespace }}:
+  - vllm-local ({{ .Values.vllm.model.id }}) on :{{ .Values.vllm.port }}
+  - browser (browserless/chromium) on :{{ .Values.browser.port }}
+  - autosre-proxy (Anthropic API bridge) on :{{ .Values.proxy.port }}
+  - codex-proxy (OpenAI Responses-API bridge) on :{{ .Values.codexProxy.port }}
+
+All services are ClusterIP - reachable from the host via k3s iptables:
+  kubectl get svc -n {{ .Release.Namespace }}
+
+After pods are Running, cut over the host CLI:
+  autosre k3s enable

@@ -1,0 +1,66 @@
+# Gemma 4 26B-A4B IT (FP8-Dynamic) - CANDIDATE recipe for the model-validation
+# A/B trial (reports/2026-Q2-bench/mv-gemma4/). NOT production: values.yaml
+# points at the qwen recipe unless a trial is in flight.
+#
+# Why this candidate: top open-weights EN->JA class on Swallow Leaderboard v2
+# (0.280 normalized WMT20 BLEU vs 0.250 for the Qwen3.5-35B-A3B sibling),
+# MoE 25.2B total / 3.8B active (same bandwidth class as Qwen3.6-A3B,
+# 52 tok/s measured on GB10 by third parties), Apache 2.0.
+# Known costs vs Qwen3.6: coding regression (LiveCodeBench Apr-2026 slice
+# 64.7 vs 71.4), gemma4 tool-call format (clients speaking qwen3_coder XML
+# must be re-pointed), no flashinfer attention (heterogeneous head dims
+# 256 local / 512 global - vLLM's oracle picks Triton).
+#
+# Deviations from the qwen recipe, with reasons:
+# - quantization: UNSET. FP8-Dynamic is compressed-tensors with baked-in
+#   quant config; vLLM auto-detects. An explicit --quantization=fp8 would
+#   mis-dispatch to the plain-FP8 path.
+# - attention_backend: UNSET (flashinfer cannot serve this arch).
+# - kv_cache_dtype: auto. Gemma 4 interleaves sliding-window and global
+#   attention; fp8 KV on that hybrid is untested on SM121 and the mv-kvdtype
+#   A/B showed fp8-vs-auto is quality/latency-neutral for our turns anyway.
+# - MoE backend: left on auto for the first boot. Third-party GB10 reports
+#   (NVFP4 checkpoint, vLLM 0.19) needed marlin because CUTLASS produced
+#   NaN; if the first boot's completions are garbage or the log shows a
+#   CUTLASS MoE path misbehaving, pin marlin via extra_args and re-roll.
+
+model_key: gemma4-26b-a4b-fp8
+model_id: RedHatAI/gemma-4-26B-A4B-it-FP8-Dynamic
+short_name: Gemma4-26B-A4B-FP8
+description: "Gemma 4 26B-A4B IT FP8-Dynamic (EN<->JA challenger trial)"
+
+docker_image: "vllm/vllm-openai@sha256:0fec7ec5f3e6bc168e54899935fb0557da908a4832a1dbc88e2debcf2f889416"
+
+mode: solo
+tensor_parallel: 1
+max_model_len: 262144
+gpu_memory_utilization: 0.70
+
+max_num_seqs: 4
+max_num_batched_tokens: 4096
+
+kv_cache_dtype: auto
+
+extra_args:
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser=gemma4"
+  - "--reasoning-parser=gemma4"
+  - "--enable-prefix-caching"
+  - "--enable-chunked-prefill"
+  - "--load-format=fastsafetensors"
+  - "--scheduling-policy=priority"
+
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+  VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+
+capabilities:
+  tool_calling: true
+  reasoning: true
+  multimodal: true
+  max_context: 262144
+  active_params: "3.8B"
+  total_params: "25.2B"
+
+best_for: "EN<->JA translation challenger (A/B trial only)"

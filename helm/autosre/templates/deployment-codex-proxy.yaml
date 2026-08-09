@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "autosre.codexProxy.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.codexProxy.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.codexProxy.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "autosre.codexProxy.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "autosre.codexProxy.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: codex-proxy
+          image: "{{ include "autosre.image" .Values.images.codexProxy }}"
+          imagePullPolicy: {{ .Values.images.codexProxy.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.codexProxy.port }}
+              name: http
+              protocol: TCP
+          command:
+            - python
+            - -m
+            - autosre.backends.codex_proxy
+            - {{ .Values.codexProxy.port | quote }}
+            - "http://{{ .Release.Name }}-vllm-local:{{ .Values.vllm.port }}"
+          env:
+            - name: PROXY_HOST
+              value: "0.0.0.0"
+          resources:
+            {{- toYaml .Values.codexProxy.resources | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.codexProxy.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.codexProxy.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6

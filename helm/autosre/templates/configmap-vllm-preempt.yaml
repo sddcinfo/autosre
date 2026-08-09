@@ -1,0 +1,26 @@
+{{- if and .Values.vllm.preempt.enabled (not .Values.vllm.preempt.patchPy) }}
+{{- fail "vllm.preempt.patchPy is empty: inject it via --set-file vllm.preempt.patchPy=<path to vllm_priority_preempt.py> or set vllm.preempt.enabled=false" }}
+{{- end }}
+{{- if .Values.vllm.preempt.enabled }}
+# vLLM priority-preemption patch, injected into the vLLM pod.
+# - vllm_priority_preempt.py : the monkeypatch (streamed in via
+# `helm --set-file vllm.preempt.patchPy=` from the single source
+# autosre/backends/vllm_priority_preempt.py - see deploy.py).
+# - vllm_priority_preempt.pth : a one-line .pth dropped into the image's
+# site-packages; CPython auto-executes every *.pth at interpreter start,
+# which adds pyDir to sys.path and imports the patch (it self-installs the
+# Scheduler.schedule pre-hook on import). PYTHONSTARTUP does NOT work here
+# (the server runs non-interactively).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "autosre.vllm.name" . }}-preempt
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.vllm.labels" . | nindent 4 }}
+data:
+  vllm_priority_preempt.py: |
+{{ .Values.vllm.preempt.patchPy | indent 4 }}
+  vllm_priority_preempt.pth: |
+    import sys; sys.path.insert(0, {{ .Values.vllm.preempt.pyDir | quote }}); import vllm_priority_preempt
+{{- end }}

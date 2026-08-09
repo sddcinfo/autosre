@@ -1,0 +1,3673 @@
+{
+  "click": {
+    "autosre.cli:cli": {
+      "commands": {
+        "backends": {
+          "context_settings": {},
+          "params": [],
+          "type": "Command"
+        },
+        "bench": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "Sentinel.UNSET",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": true,
+              "name": "model",
+              "nargs": 1,
+              "opts": [
+                "--model",
+                "-m"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "text"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "list_models",
+              "nargs": 1,
+              "opts": [
+                "--list"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "3",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "concurrent",
+              "nargs": 1,
+              "opts": [
+                "--concurrent",
+                "-c"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "integer"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "history",
+              "nargs": 1,
+              "opts": [
+                "--history"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            }
+          ],
+          "type": "Command"
+        },
+        "claude": {
+          "context_settings": {
+            "ignore_unknown_options": true
+          },
+          "params": [
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "auto_start",
+              "nargs": 1,
+              "opts": [
+                "--auto-start"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "headless",
+              "nargs": 1,
+              "opts": [
+                "--headless"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "Sentinel.UNSET",
+              "name": "prompt",
+              "nargs": -1,
+              "param_kind": "argument",
+              "required": false,
+              "type": "text"
+            }
+          ],
+          "type": "Command"
+        },
+        "cluster": {
+          "commands": {
+            "bootstrap": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "status": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "teardown": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "validate": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "codex": {
+          "context_settings": {
+            "ignore_unknown_options": true
+          },
+          "params": [
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "auto_start",
+              "nargs": 1,
+              "opts": [
+                "--auto-start"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "None",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "model_key_arg",
+              "nargs": 1,
+              "opts": [
+                "--model"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "text"
+            },
+            {
+              "default": "Sentinel.UNSET",
+              "name": "codex_args",
+              "nargs": -1,
+              "param_kind": "argument",
+              "required": false,
+              "type": "text"
+            }
+          ],
+          "type": "Command"
+        },
+        "configure": {
+          "commands": {
+            "vllm": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "node_ips",
+                  "nargs": 1,
+                  "opts": [
+                    "--node",
+                    "-n"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_key",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-key"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "docker_image",
+                  "nargs": 1,
+                  "opts": [
+                    "--docker-image"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'/data/huggingface'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "hf_cache",
+                  "nargs": 1,
+                  "opts": [
+                    "--hf-cache"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "dedicated": {
+          "commands": {
+            "aidp-up": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "dry_run",
+                  "nargs": 1,
+                  "opts": [
+                    "--dry-run"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "down": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "dry_run",
+                  "nargs": 1,
+                  "opts": [
+                    "--dry-run"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "imagegen-up": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "dry_run",
+                  "nargs": 1,
+                  "opts": [
+                    "--dry-run"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "reconcile": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "status": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "json_out",
+                  "nargs": 1,
+                  "opts": [
+                    "--json"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "up": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "dry_run",
+                  "nargs": 1,
+                  "opts": [
+                    "--dry-run"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "demo": {
+          "commands": {
+            "incident": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "fault_id",
+                  "nargs": 1,
+                  "opts": [
+                    "--fault"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "list_faults",
+                  "nargs": 1,
+                  "opts": [
+                    "--list-faults"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "do_restore",
+                  "nargs": 1,
+                  "opts": [
+                    "--restore"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "show_status",
+                  "nargs": 1,
+                  "opts": [
+                    "--status"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "headless",
+                  "nargs": 1,
+                  "opts": [
+                    "--headless"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_launch",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-launch"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "-y",
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "preflight": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "scenario",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "run": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "scenario",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "audience",
+                  "nargs": 1,
+                  "opts": [
+                    "--audience",
+                    "-a"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "skip_preflight",
+                  "nargs": 1,
+                  "opts": [
+                    "--skip-preflight"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "dropbox": {
+          "commands": {
+            "config": {
+              "commands": {
+                "show": {
+                  "context_settings": {},
+                  "params": [
+                    {
+                      "default": "None",
+                      "envvar": null,
+                      "is_flag": false,
+                      "multiple": false,
+                      "name": "config_file",
+                      "nargs": 1,
+                      "opts": [
+                        "--config-file"
+                      ],
+                      "param_kind": "option",
+                      "required": false,
+                      "secondary_opts": [],
+                      "type": "path"
+                    }
+                  ],
+                  "type": "Command"
+                }
+              },
+              "context_settings": {},
+              "params": [],
+              "type": "Group"
+            },
+            "init": {
+              "context_settings": {
+                "help_option_names": [
+                  "-h",
+                  "--help"
+                ]
+              },
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "config_file",
+                  "nargs": 1,
+                  "opts": [
+                    "--config-file"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "from_stdin",
+                  "nargs": 1,
+                  "opts": [
+                    "--password-stdin"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "from_file",
+                  "nargs": 1,
+                  "opts": [
+                    "--password-file"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "'self-signed'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "cert_source",
+                  "nargs": 1,
+                  "opts": [
+                    "--cert-source"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "cert",
+                  "nargs": 1,
+                  "opts": [
+                    "--cert"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "key",
+                  "nargs": 1,
+                  "opts": [
+                    "--key"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                }
+              ],
+              "type": "Command"
+            },
+            "install": {
+              "context_settings": {
+                "help_option_names": [
+                  "-h",
+                  "--help"
+                ]
+              },
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "config_file",
+                  "nargs": 1,
+                  "opts": [
+                    "--config-file"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "data_dir",
+                  "nargs": 1,
+                  "opts": [
+                    "--data-dir"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "listen_port",
+                  "nargs": 1,
+                  "opts": [
+                    "--listen-port"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "upstream_port",
+                  "nargs": 1,
+                  "opts": [
+                    "--upstream-port"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "system_mode",
+                  "nargs": 1,
+                  "opts": [
+                    "--system"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "service_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--service-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "filebrowser_bin",
+                  "nargs": 1,
+                  "opts": [
+                    "--filebrowser-bin"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "force",
+                  "nargs": 1,
+                  "opts": [
+                    "--force"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "logs": {
+              "context_settings": {
+                "ignore_unknown_options": true
+              },
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "follow",
+                  "nargs": 1,
+                  "opts": [
+                    "-f",
+                    "--follow"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "100",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "lines",
+                  "nargs": 1,
+                  "opts": [
+                    "-n",
+                    "--lines"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "passwd": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "config_file",
+                  "nargs": 1,
+                  "opts": [
+                    "--config-file"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "from_stdin",
+                  "nargs": 1,
+                  "opts": [
+                    "--password-stdin"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "from_file",
+                  "nargs": 1,
+                  "opts": [
+                    "--password-file"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                }
+              ],
+              "type": "Command"
+            },
+            "restart": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "start": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "status": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "stop": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "uninstall": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "purge",
+                  "nargs": 1,
+                  "opts": [
+                    "--purge"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "purge_files",
+                  "nargs": 1,
+                  "opts": [
+                    "--purge-files"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "eval": {
+          "commands": {
+            "compare": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "run_a",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "run_b",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "suite_filter",
+                  "nargs": 1,
+                  "opts": [
+                    "--suite"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "allow_sha_mismatch",
+                  "nargs": 1,
+                  "opts": [
+                    "--allow-sha-mismatch"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "allow_suite_mismatch",
+                  "nargs": 1,
+                  "opts": [
+                    "--allow-suite-mismatch"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "allow_same_provider",
+                  "nargs": 1,
+                  "opts": [
+                    "--allow-same-provider"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "include_failed_suites",
+                  "nargs": 1,
+                  "opts": [
+                    "--include-failed-suites"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_judge",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-judge"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "run": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "provider",
+                  "nargs": 1,
+                  "opts": [
+                    "--provider"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "suites",
+                  "nargs": 1,
+                  "opts": [
+                    "--suite"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "PosixPath('.')",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "target",
+                  "nargs": 1,
+                  "opts": [
+                    "--target"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "directory"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "run_id",
+                  "nargs": 1,
+                  "opts": [
+                    "--run-id"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'claude-opus-4-8[1m]'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "anthropic_model",
+                  "nargs": 1,
+                  "opts": [
+                    "--anthropic-model"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "allow_dirty",
+                  "nargs": 1,
+                  "opts": [
+                    "--allow-dirty"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "keep_worktrees",
+                  "nargs": 1,
+                  "opts": [
+                    "--keep-worktrees"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "show": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "run",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "suites": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "show",
+                  "nargs": 1,
+                  "opts": [
+                    "--show"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "images": {
+          "commands": {
+            "build": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "tag",
+                  "nargs": 1,
+                  "opts": [
+                    "--tag"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "only",
+                  "nargs": 1,
+                  "opts": [
+                    "--image"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "load": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "tag",
+                  "nargs": 1,
+                  "opts": [
+                    "--tag"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "only",
+                  "nargs": 1,
+                  "opts": [
+                    "--image"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "push": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "tag",
+                  "nargs": 1,
+                  "opts": [
+                    "--tag"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": true,
+                  "name": "only",
+                  "nargs": 1,
+                  "opts": [
+                    "--image"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "k3s": {
+          "commands": {
+            "down": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "status": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "up": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "keys": {
+          "commands": {
+            "agent-setup": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "name",
+                  "nargs": 1,
+                  "opts": [
+                    "--name",
+                    "-n"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "socket",
+                  "nargs": 1,
+                  "opts": [
+                    "--socket"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "agent-status": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "copy-command": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "target",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "name",
+                  "nargs": 1,
+                  "opts": [
+                    "--name",
+                    "-n"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "generate": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "name",
+                  "nargs": 1,
+                  "opts": [
+                    "--name",
+                    "-n"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'ed25519'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "key_type",
+                  "nargs": 1,
+                  "opts": [
+                    "--type"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "comment",
+                  "nargs": 1,
+                  "opts": [
+                    "--comment",
+                    "-c"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "force",
+                  "nargs": 1,
+                  "opts": [
+                    "--force",
+                    "-f"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "show": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "name",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": false,
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "mcp": {
+          "commands": {
+            "remove": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "setup": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": "BRAVE_API_KEY",
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "brave_api_key",
+                  "nargs": 1,
+                  "opts": [
+                    "--brave-api-key"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "status": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "metrics": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "20",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "requests",
+              "nargs": 1,
+              "opts": [
+                "--requests",
+                "-n"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "integer"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "follow",
+              "nargs": 1,
+              "opts": [
+                "--follow",
+                "-f"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            }
+          ],
+          "type": "Command"
+        },
+        "models": {
+          "commands": {
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "pull": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "model",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": false,
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "perf": {
+          "commands": {
+            "approve-edit": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "recipe_path",
+                  "nargs": 1,
+                  "opts": [
+                    "--recipe"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "old_string",
+                  "nargs": 1,
+                  "opts": [
+                    "--old-string"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "new_string",
+                  "nargs": 1,
+                  "opts": [
+                    "--new-string"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "yes",
+                  "nargs": 1,
+                  "opts": [
+                    "--yes"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ttl_seconds",
+                  "nargs": 1,
+                  "opts": [
+                    "--ttl-seconds"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "boot": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "baseline",
+                  "nargs": 1,
+                  "opts": [
+                    "--baseline",
+                    "-b"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "save_name",
+                  "nargs": 1,
+                  "opts": [
+                    "--save-baseline"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_compare",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-compare"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_save",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-save"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                }
+              ],
+              "type": "Command"
+            },
+            "compare": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "run_path",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "path"
+                },
+                {
+                  "default": "'gb10_qwen36_fp8_flashinfer'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "baseline",
+                  "nargs": 1,
+                  "opts": [
+                    "--baseline",
+                    "-b"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "run": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "baseline",
+                  "nargs": 1,
+                  "opts": [
+                    "--baseline",
+                    "-b"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'shared'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "profile",
+                  "nargs": 1,
+                  "opts": [
+                    "--profile"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "60",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "duration",
+                  "nargs": 1,
+                  "opts": [
+                    "--duration",
+                    "-d"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "2",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "coding_concurrency",
+                  "nargs": 1,
+                  "opts": [
+                    "--coding-concurrency"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "16",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ingest_concurrency",
+                  "nargs": 1,
+                  "opts": [
+                    "--ingest-concurrency"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "2.0",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "translation_rps",
+                  "nargs": 1,
+                  "opts": [
+                    "--translation-rps"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "float"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "saturate_slots",
+                  "nargs": 1,
+                  "opts": [
+                    "--saturate-slots"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "16",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "saturate_concurrency",
+                  "nargs": 1,
+                  "opts": [
+                    "--saturate-concurrency"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "target_url",
+                  "nargs": 1,
+                  "opts": [
+                    "--url"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_proxy_check",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-proxy-check"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_save",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-save"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "no_compare",
+                  "nargs": 1,
+                  "opts": [
+                    "--no-compare"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "False",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "allow_contention",
+                  "nargs": 1,
+                  "opts": [
+                    "--allow-contention"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "model_id",
+                  "nargs": 1,
+                  "opts": [
+                    "--model"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "True",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "lock_clocks",
+                  "nargs": 1,
+                  "opts": [
+                    "--lock-clocks"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [
+                    "--no-lock-clocks"
+                  ],
+                  "type": "boolean"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "lock_clock_mhz",
+                  "nargs": 1,
+                  "opts": [
+                    "--lock-clock-mhz"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "save-baseline": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "name",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "from_run",
+                  "nargs": 1,
+                  "opts": [
+                    "--from"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "path"
+                }
+              ],
+              "type": "Command"
+            },
+            "show": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "name",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "smoke": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "precommit": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "verbose",
+              "nargs": 1,
+              "opts": [
+                "--verbose",
+                "-v"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "warn_only",
+              "nargs": 1,
+              "opts": [
+                "--warn-only"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            },
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "include_all_tracked",
+              "nargs": 1,
+              "opts": [
+                "--include-all-tracked"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            }
+          ],
+          "type": "Command"
+        },
+        "provision": {
+          "commands": {
+            "backup": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "node_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "restore": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "node_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "rolling-rebuild": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "setup": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "node_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": "HF_TOKEN",
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "hf_token",
+                  "nargs": 1,
+                  "opts": [
+                    "--hf-token"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "sync-images": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "source_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "dest_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "sync-models": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "source_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "dest_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "validate": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "node_ip",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "'root'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ssh_user",
+                  "nargs": 1,
+                  "opts": [
+                    "--ssh-user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "wipe-all": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "setup": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "False",
+              "envvar": null,
+              "is_flag": true,
+              "multiple": false,
+              "name": "force",
+              "nargs": 1,
+              "opts": [
+                "--force",
+                "-f"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "boolean"
+            }
+          ],
+          "type": "Command"
+        },
+        "ssh": {
+          "commands": {
+            "exec": {
+              "context_settings": {
+                "ignore_unknown_options": true
+              },
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "target",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "remote_cmd",
+                  "nargs": -1,
+                  "param_kind": "argument",
+                  "required": true,
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "user",
+                  "nargs": 1,
+                  "opts": [
+                    "--user"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "key",
+                  "nargs": 1,
+                  "opts": [
+                    "--key"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "60",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "timeout",
+                  "nargs": 1,
+                  "opts": [
+                    "--timeout"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "start": {
+          "context_settings": {},
+          "params": [],
+          "type": "Command"
+        },
+        "status": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "'vllm'",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "backend",
+              "nargs": 1,
+              "opts": [
+                "--backend",
+                "-b"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "choice"
+            }
+          ],
+          "type": "Command"
+        },
+        "stop": {
+          "context_settings": {},
+          "params": [],
+          "type": "Command"
+        },
+        "swarm": {
+          "commands": {
+            "launch": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "template",
+                  "nargs": 1,
+                  "opts": [
+                    "--template",
+                    "-t"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "model",
+                  "nargs": 1,
+                  "opts": [
+                    "--model",
+                    "-m"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "'local'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "provider",
+                  "nargs": 1,
+                  "opts": [
+                    "--provider"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "choice"
+                },
+                {
+                  "default": "'claude-opus-4-8[1m]'",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "anthropic_model",
+                  "nargs": 1,
+                  "opts": [
+                    "--anthropic-model"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "templates": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "swarm-demo": {
+          "commands": {
+            "check": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "clean": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "run": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "name": "scenario",
+                  "nargs": 1,
+                  "param_kind": "argument",
+                  "required": false,
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "runs": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "smoke": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        },
+        "test": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "\"Say 'hello world' and nothing else.\"",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "prompt",
+              "nargs": 1,
+              "opts": [
+                "--prompt",
+                "-p"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "text"
+            }
+          ],
+          "type": "Command"
+        },
+        "ui": {
+          "context_settings": {},
+          "params": [],
+          "type": "Command"
+        },
+        "watch": {
+          "context_settings": {},
+          "params": [
+            {
+              "default": "1.0",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "refresh",
+              "nargs": 1,
+              "opts": [
+                "--refresh"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "float"
+            },
+            {
+              "default": "8010",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "port",
+              "nargs": 1,
+              "opts": [
+                "--port"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "integer"
+            },
+            {
+              "default": "'http://localhost:9100/metrics'",
+              "envvar": null,
+              "is_flag": false,
+              "multiple": false,
+              "name": "nv_url",
+              "nargs": 1,
+              "opts": [
+                "--nv-url"
+              ],
+              "param_kind": "option",
+              "required": false,
+              "secondary_opts": [],
+              "type": "text"
+            }
+          ],
+          "type": "Command"
+        },
+        "workflow": {
+          "commands": {
+            "list": {
+              "context_settings": {},
+              "params": [],
+              "type": "Command"
+            },
+            "register": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "workflow_name",
+                  "nargs": 1,
+                  "opts": [
+                    "--workflow"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "owner_pid",
+                  "nargs": 1,
+                  "opts": [
+                    "--owner-pid"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "required_recipe",
+                  "nargs": 1,
+                  "opts": [
+                    "--required-recipe"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": true,
+                  "multiple": false,
+                  "name": "preemptible",
+                  "nargs": 1,
+                  "opts": [
+                    "--preemptible"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [
+                    "--non-preemptible"
+                  ],
+                  "type": "boolean"
+                },
+                {
+                  "default": "''",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "scope",
+                  "nargs": 1,
+                  "opts": [
+                    "--scope"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "1800",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ttl_seconds",
+                  "nargs": 1,
+                  "opts": [
+                    "--ttl"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "preempt_signal_path",
+                  "nargs": 1,
+                  "opts": [
+                    "--preempt-signal-path"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            },
+            "release": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "workflow_name",
+                  "nargs": 1,
+                  "opts": [
+                    "--workflow"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "owner_pid",
+                  "nargs": 1,
+                  "opts": [
+                    "--owner-pid"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "renew": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "workflow_name",
+                  "nargs": 1,
+                  "opts": [
+                    "--workflow"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "owner_pid",
+                  "nargs": 1,
+                  "opts": [
+                    "--owner-pid"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "None",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "ttl_seconds",
+                  "nargs": 1,
+                  "opts": [
+                    "--ttl"
+                  ],
+                  "param_kind": "option",
+                  "required": false,
+                  "secondary_opts": [],
+                  "type": "integer"
+                }
+              ],
+              "type": "Command"
+            },
+            "request-preempt": {
+              "context_settings": {},
+              "params": [
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "workflow_name",
+                  "nargs": 1,
+                  "opts": [
+                    "--workflow"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "owner_pid",
+                  "nargs": 1,
+                  "opts": [
+                    "--owner-pid"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "integer"
+                },
+                {
+                  "default": "Sentinel.UNSET",
+                  "envvar": null,
+                  "is_flag": false,
+                  "multiple": false,
+                  "name": "requested_by",
+                  "nargs": 1,
+                  "opts": [
+                    "--requested-by"
+                  ],
+                  "param_kind": "option",
+                  "required": true,
+                  "secondary_opts": [],
+                  "type": "text"
+                }
+              ],
+              "type": "Command"
+            }
+          },
+          "context_settings": {},
+          "params": [],
+          "type": "Group"
+        }
+      },
+      "context_settings": {},
+      "params": [
+        {
+          "default": "False",
+          "envvar": null,
+          "is_flag": true,
+          "multiple": false,
+          "name": "version",
+          "nargs": 1,
+          "opts": [
+            "--version"
+          ],
+          "param_kind": "option",
+          "required": false,
+          "secondary_opts": [],
+          "type": "boolean"
+        }
+      ],
+      "type": "Group"
+    }
+  },
+  "help": {
+    "autosre.cli:cli": {
+      "cli": "Usage: cli [OPTIONS] COMMAND [ARGS]...\n\n  Auto-SRE: Local LLM server management for Claude Code.\n\n  Run with no arguments to open the interactive dashboard.\n\nOptions:\n  --version  Show the version and exit.\n  --help     Show this message and exit.\n\nCommands:\n  backends    List available backends.\n  bench       Benchmark vLLM models on the local GPU.\n  claude      Launch Claude Code against the k3s vLLM.\n  cluster     Manage k3s cluster on GB10 nodes (optional overlay).\n  codex       Launch Codex CLI against the local vLLM via the Responses proxy.\n  configure   Configure backend connections.\n  dedicated   Flip the GB10 between SHARED, DEDICATED-coding, and IMAGEGEN...\n  demo        Manage enterprise demo scenarios.\n  dropbox     Self-hosted file dropbox with a stealth password gate.\n  eval        Run eval suites, list past runs, compare runs bidirectionally.\n  images      Build / load / publish the autosre proxy container images...\n  k3s         Manage autosre in k3s (vLLM + proxy + browser as k8s pods).\n  keys        Manage SSH key pairs for operational remote access.\n  mcp         Manage MCP servers for web research.\n  metrics     Show vLLM inference metrics and proxy request analytics.\n  models      Manage models for the current backend.\n  perf        Concurrent-workload regression harness for the shared vLLM.\n  precommit   Scan autosre working tree for sensitive data before commit.\n  provision   Provision and manage GB10 node lifecycle.\n  setup       Check the k3s vLLM stack is reachable.\n  ssh         Blessed remote-execution wrappers for GB10 / workstation nodes.\n  start       Scale the autosre vLLM up, wait for Ready, and warm it.\n  status      Show autosre pod + pinned-endpoint health (k3s).\n  stop        Scale the autosre vLLM to 0 and wait for the pod to be gone...\n  swarm       Manage agent swarm (Claude Code agent teams).\n  swarm-demo  Agent swarm demo targeting meeting-scribe.\n  test        Send a test prompt to verify the server is working.\n  ui          Interactive TUI dashboard - status, benchmarks, demos.\n  watch       Live introspection of the local vLLM instance + GB10 host.\n  workflow    Manage workflow registry entries for the model-swap machinery.",
+      "cli backends": "Usage: cli backends [OPTIONS]\n\n  List available backends. k3s-only: vLLM is the single backend.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli bench": "Usage: cli bench [OPTIONS]\n\n  Benchmark vLLM models on the local GPU.\n\n  Tests each model for:\n    - Single-request throughput (TTFT + decode TPS)\n    - Concurrent throughput (aggregate TPS)\n    - Tool calling validation\n    - GPU memory usage\n\n  Examples:\n    autosre bench                    # benchmark all models\n    autosre bench --list             # show available models\n    autosre bench -m 0 -m 2         # bench models #0 and #2\n    autosre bench -m \"Nemotron\"     # bench by name substring\n    autosre bench --history         # show past results\n\nOptions:\n  -m, --model TEXT          Model name or index to bench (default: all)\n  --list                    List available models for benchmarking\n  -c, --concurrent INTEGER  Number of concurrent requests to test\n  --history                 Show past benchmark results\n  --help                    Show this message and exit.",
+      "cli claude": "Usage: cli claude [OPTIONS] [PROMPT]...\n\n  Launch Claude Code against the k3s vLLM.\n\n  Verifies the vLLM is healthy (scaling it up with --auto-start), purges cloud\n  credentials, sets local-only credentials pointing at the proxy pod, seeds\n  ~/.claude.json so the session starts without trust/onboarding prompts, and\n  execs claude with the local --model.\n\n  Any extra arguments are passed through as the initial prompt.\n\nOptions:\n  --auto-start  Auto-start server if not running\n  --headless    Non-interactive --print mode: run the prompt to completion,\n                stream tool calls, then EXIT (vs the interactive TUI, which\n                idles at a prompt after the turn). Required for unattended loops\n                like autoswe, whose wrapper waits for claude to exit before\n                respawning.\n  --help        Show this message and exit.",
+      "cli cluster": "Usage: cli cluster [OPTIONS] COMMAND [ARGS]...\n\n  Manage k3s cluster on GB10 nodes (optional overlay).\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  bootstrap  Bootstrap k3s cluster with GPU and Network operators.\n  status     Show k3s cluster status.\n  teardown   Tear down the k3s cluster from all nodes.\n  validate   Run GPU, NCCL, and RDMA validation tests.",
+      "cli cluster bootstrap": "Usage: cli cluster bootstrap [OPTIONS]\n\n  Bootstrap k3s cluster with GPU and Network operators.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli cluster status": "Usage: cli cluster status [OPTIONS]\n\n  Show k3s cluster status.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli cluster teardown": "Usage: cli cluster teardown [OPTIONS]\n\n  Tear down the k3s cluster from all nodes.\n\nOptions:\n  --yes   Confirm the action without prompting.\n  --help  Show this message and exit.",
+      "cli cluster validate": "Usage: cli cluster validate [OPTIONS]\n\n  Run GPU, NCCL, and RDMA validation tests.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli codex": "Usage: cli codex [OPTIONS] [CODEX_ARGS]...\n\n  Launch Codex CLI against the local vLLM via the Responses proxy.\n\n  Mirrors ``autosre claude`` but for Codex CLI. Writes a per-launch isolated\n  ``CODEX_HOME`` under ``/tmp`` and removes it on exit, so the user's real\n  ``~/.codex/`` (typically configured for cloud models) is never touched.\n\n  Extra positional args are forwarded to ``codex``.\n\nOptions:\n  --auto-start  Auto-start server if not running\n  --model TEXT  Recipe key (default: active)\n  --help        Show this message and exit.",
+      "cli configure": "Usage: cli configure [OPTIONS] COMMAND [ARGS]...\n\n  Configure backend connections.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  vllm  Configure vLLM backend with GB10 node addresses.",
+      "cli configure vllm": "Usage: cli configure vllm [OPTIONS]\n\n  Configure vLLM backend with GB10 node addresses.\n\n  First --node is the head, additional --node values are workers.\n\n  Examples:\n    autosre configure vllm --node 192.168.1.101                    # Single node\n    autosre configure vllm --node 192.168.1.101 --node 192.168.1.102  # 2-node cluster\n\nOptions:\n  -n, --node TEXT      GB10 node IP (first = head, rest = workers). Repeat for\n                       multiple nodes.  [required]\n  --ssh-user TEXT      SSH username for all nodes\n  --ssh-key TEXT       Path to SSH private key\n  --docker-image TEXT  Override Docker image\n  --hf-cache TEXT      HuggingFace cache dir on nodes\n  --help               Show this message and exit.",
+      "cli dedicated": "Usage: cli dedicated [OPTIONS] COMMAND [ARGS]...\n\n  Flip the GB10 between SHARED, DEDICATED-coding, and IMAGEGEN mode.\n\n  DEDICATED scales meeting-scribe to 0 and applies the coding vLLM overlay\n  (gpu_mem 0.78, fp8 KV, preempt off). IMAGEGEN scales meeting-scribe AND the\n  vLLM pod to 0 to free the whole GPU for a SwarmUI/ComfyUI pod (driven by `sddc\n  imagegen`). All three are failure-atomic + reversible via a durable latch; the\n  mode is re-asserted on boot by autosre-mode-reconcile (a reboot preserves the\n  mode - only an explicit `down` restores shared).\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  aidp-up      Enter aidp mode (scales meeting-scribe to 0, shrinks the...\n  down         Restore shared mode (stops autoswe.service, restores base...\n  imagegen-up  Vacate the GPU for image generation (scales meeting-scribe...\n  reconcile    Apply the durable latch's desired mode (used by...\n  status       Show the current dedicated-mode latch.\n  up           Enter dedicated coding mode (scales meeting-scribe to 0,...",
+      "cli dedicated aidp-up": "Usage: cli dedicated aidp-up [OPTIONS]\n\n  Enter aidp mode (scales meeting-scribe to 0, shrinks the vLLM onto the aidp\n  profile).\n\n  Only the vLLM reprofile + latch happen here; scaling the aidp data stack up is\n  owned by `sddc k3s mode aidp`. Restore with `dedicated down`.\n\nOptions:\n  --yes      Skip the confirmation prompt.\n  --dry-run  Print the plan without mutating the cluster.\n  --help     Show this message and exit.",
+      "cli dedicated down": "Usage: cli dedicated down [OPTIONS]\n\n  Restore shared mode (stops autoswe.service, restores base vLLM + scales\n  meeting-scribe back).\n\nOptions:\n  --yes      Skip the confirmation prompt.\n  --dry-run  Print the plan without mutating the cluster.\n  --help     Show this message and exit.",
+      "cli dedicated imagegen-up": "Usage: cli dedicated imagegen-up [OPTIONS]\n\n  Vacate the GPU for image generation (scales meeting-scribe AND the vLLM pod to\n  0).\n\n  Requires the shared baseline; run `dedicated down` first if in coding mode.\n  This only frees the GPU; bringing up the SwarmUI pod is owned by `sddc\n  imagegen up`.\n\nOptions:\n  --yes      Skip the confirmation prompt.\n  --dry-run  Print the plan without mutating the cluster.\n  --help     Show this message and exit.",
+      "cli dedicated reconcile": "Usage: cli dedicated reconcile [OPTIONS]\n\n  Apply the durable latch's desired mode (used by autosre-mode-reconcile.service\n  on boot).\n\nOptions:\n  --help  Show this message and exit.",
+      "cli dedicated status": "Usage: cli dedicated status [OPTIONS]\n\n  Show the current dedicated-mode latch.\n\nOptions:\n  --json  Emit the latch as JSON (machine-readable).\n  --help  Show this message and exit.",
+      "cli dedicated up": "Usage: cli dedicated up [OPTIONS]\n\n  Enter dedicated coding mode (scales meeting-scribe to 0, bounces vLLM onto the\n  coding profile).\n\nOptions:\n  --yes      Skip the confirmation prompt.\n  --dry-run  Print the plan without mutating the cluster.\n  --help     Show this message and exit.",
+      "cli demo": "Usage: cli demo [OPTIONS] COMMAND [ARGS]...\n\n  Manage enterprise demo scenarios.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  incident   Live SRE incident: inject a k3s fault, then let the local...\n  list       List available demo scenarios.\n  preflight  Run preflight checks for a demo scenario.\n  run        Run a demo scenario.",
+      "cli demo incident": "Usage: cli demo incident [OPTIONS]\n\n  Live SRE incident: inject a k3s fault, then let the local model fix it.\n\n  Breaks a *secondary* meeting-scribe backend (speaker diarization) in k3s so a\n  warning surfaces, then hands a short investigation prompt to the local model\n  via `autosre claude`. Core ASR/translation are never touched. The fault is\n  always reversible with `--restore`.\n\n  Examples:\n    autosre demo incident                 # inject + investigate interactively\n    autosre demo incident --headless      # autonomous investigation\n    autosre demo incident --no-launch     # inject only, print the prompt\n    autosre demo incident --restore       # revert the fault\n\nOptions:\n  --fault TEXT   Fault to inject (default: the recommended one). See --list-\n                 faults.\n  --list-faults  List available faults and exit.\n  --restore      Revert a previously injected fault and exit (safety net).\n  --status       Show the live fault state and exit.\n  --headless     Launch the investigation with `autosre claude --headless`\n                 (autonomous) instead of the interactive TUI.\n  --no-launch    Inject the fault and print the kickoff prompt, but don't launch\n                 Claude.\n  -y, --yes      Skip the confirmation prompt before injecting.\n  --help         Show this message and exit.",
+      "cli demo list": "Usage: cli demo list [OPTIONS]\n\n  List available demo scenarios.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli demo preflight": "Usage: cli demo preflight [OPTIONS] SCENARIO\n\n  Run preflight checks for a demo scenario.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli demo run": "Usage: cli demo run [OPTIONS] SCENARIO\n\n  Run a demo scenario.\n\n  Examples:\n    autosre demo run enterprise-overview\n    autosre demo run deep-tech --audience engineering\n    autosre demo run quick-impact --skip-preflight\n\nOptions:\n  -a, --audience [cxo|engineering|finance|hr|marketing|product]\n                                  Override audience profile\n  --skip-preflight                Skip preflight checks\n  --help                          Show this message and exit.",
+      "cli dropbox": "Usage: cli dropbox [OPTIONS] COMMAND [ARGS]...\n\n  Self-hosted file dropbox with a stealth password gate.\n\n  Runs a ``filebrowser`` backend on ``127.0.0.1:<upstream_port>`` behind an\n  autosre TLS+HTTP proxy on ``<listen_port>`` (default ``8443``). The proxy\n  peek-dispatches TLS vs plain HTTP on the same port and guards access with an\n  HMAC-signed cookie; there's a minimal password-only login page (no branding,\n  no CSS, no username field).\n\n  Three-step setup::\n\n    autosre dropbox install --config-file ~/.config/autosre/dropbox.toml\n    autosre dropbox init    --config-file ~/.config/autosre/dropbox.toml\n    --password-stdin   autosre dropbox start\n\n  Install is non-destructive (unit files + binary only); init is destructive\n  (certs + DB + password + secret) and refuses while the service is running.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  config     Inspect dropbox configuration.\n  init       Generate cert, init filebrowser DB, write password + HMAC secret.\n  install    Write unit files + ensure the filebrowser binary is present.\n  logs       Tail journalctl for both dropbox units.\n  passwd     Change the dropbox admin password.\n  restart    Restart both dropbox units.\n  start      Enable + start both dropbox units.\n  status     Show dropbox installation + unit state.\n  stop       Stop both dropbox units.\n  uninstall  Stop + disable + remove unit files.",
+      "cli dropbox config": "Usage: cli dropbox config [OPTIONS] COMMAND [ARGS]...\n\n  Inspect dropbox configuration.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  show  Print the resolved dropbox config (never includes password material).",
+      "cli dropbox config show": "Usage: cli dropbox config show [OPTIONS]\n\n  Print the resolved dropbox config (never includes password material).\n\nOptions:\n  --config-file PATH\n  --help              Show this message and exit.",
+      "cli dropbox init": "Usage: cli dropbox init [OPTIONS]\n\n  Generate cert, init filebrowser DB, write password + HMAC secret.\n\n  Destructive: writes to the configured ``tls_dir`` and ``config_dir``. Refuses\n  while the dropbox service is active - stop it first. Password must be supplied\n  via interactive prompt, ``--password-stdin``, or ``--password-file`` (no\n  literal flag).\n\nOptions:\n  --config-file PATH\n  --password-stdin                Read password from stdin.\n  --password-file PATH            Read password from a 0600 file.\n  --cert-source [self-signed|import]\n  --cert PATH                     (import only) path to existing cert PEM.\n  --key PATH                      (import only) path to existing key PEM.\n  --help                          Show this message and exit.",
+      "cli dropbox install": "Usage: cli dropbox install [OPTIONS]\n\n  Write unit files + ensure the filebrowser binary is present.\n\n  Non-destructive: never touches certs, DB, or password files. Use ``autosre\n  dropbox init`` for the destructive state bootstrap.\n\nOptions:\n  --config-file PATH       Path to a dropbox.toml config file.\n  --data-dir PATH          Override dropbox data directory.\n  --listen-port INTEGER    Override public listen port.\n  --upstream-port INTEGER  Override filebrowser upstream port.\n  --system                 Install into /etc/systemd/system/ (requires sudo).\n  --service-user TEXT      (system-mode only) account the service runs as.\n  --filebrowser-bin PATH   Path to filebrowser binary (default: auto-download).\n  --force                  Overwrite existing unit files that differ from the\n                           planned content.\n  --help                   Show this message and exit.",
+      "cli dropbox logs": "Usage: cli dropbox logs [OPTIONS]\n\n  Tail journalctl for both dropbox units.\n\nOptions:\n  -f, --follow         Follow log output (journalctl -f).\n  -n, --lines INTEGER  Show the last N lines.\n  --help               Show this message and exit.",
+      "cli dropbox passwd": "Usage: cli dropbox passwd [OPTIONS]\n\n  Change the dropbox admin password.\n\n  Refuses while the service is running. Uses the same credential input rules as\n  ``init``: interactive prompt, ``--password-stdin``, or ``--password-file``.\n  The filebrowser user record is rotated over the REST API of a short-lived\n  loopback instance, so the secret never appears on a subprocess argv (where it\n  would be world-readable via ``/proc/<pid>/cmdline``). Also reseeds the HMAC\n  cookie secret so sessions minted under the old password stop validating.\n\nOptions:\n  --config-file PATH\n  --password-stdin\n  --password-file PATH\n  --help                Show this message and exit.",
+      "cli dropbox restart": "Usage: cli dropbox restart [OPTIONS]\n\n  Restart both dropbox units.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli dropbox start": "Usage: cli dropbox start [OPTIONS]\n\n  Enable + start both dropbox units.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli dropbox status": "Usage: cli dropbox status [OPTIONS]\n\n  Show dropbox installation + unit state.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli dropbox stop": "Usage: cli dropbox stop [OPTIONS]\n\n  Stop both dropbox units.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli dropbox uninstall": "Usage: cli dropbox uninstall [OPTIONS]\n\n  Stop + disable + remove unit files.\n\n  ``--purge`` also removes the data dir, always preserving the uploaded user\n  files (``files_dir``). Add ``--purge-files`` to delete those too.\n\nOptions:\n  --purge        Also remove the data directory (NOT files_dir).\n  --purge-files  With --purge: also delete files_dir (every uploaded file).\n                 Irreversible.\n  --help         Show this message and exit.",
+      "cli eval": "Usage: cli eval [OPTIONS] COMMAND [ARGS]...\n\n  Run eval suites, list past runs, compare runs bidirectionally.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  compare  Compare two independent eval runs bidirectionally.\n  list     List past eval runs under ~/.local/share/autosre/eval-runs/.\n  run      Capture a single-provider eval run.\n  show     Print the report.md for a run (by id or directory path).\n  suites   List available eval suites, or show one in detail.",
+      "cli eval compare": "Usage: cli eval compare [OPTIONS] RUN_A RUN_B\n\n  Compare two independent eval runs bidirectionally.\n\nOptions:\n  --suite TEXT             Limit to these suites\n  --allow-sha-mismatch\n  --allow-suite-mismatch\n  --allow-same-provider\n  --include-failed-suites\n  --no-judge               Skip the Opus judge tier\n  --help                   Show this message and exit.",
+      "cli eval list": "Usage: cli eval list [OPTIONS]\n\n  List past eval runs under ~/.local/share/autosre/eval-runs/.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli eval run": "Usage: cli eval run [OPTIONS]\n\n  Capture a single-provider eval run.\n\n  Examples:\n    autosre eval run --provider=local --suite=security --target=.\n    autosre eval run --provider=anthropic --suite=security,a11y,i18n --target=.\n\nOptions:\n  --provider [local|anthropic]  Which provider to route through for this run\n                                [required]\n  --suite TEXT                  Suite name(s); repeat --suite or use a comma-\n                                separated list  [required]\n  --target DIRECTORY            Target repository path (default: cwd)\n  --run-id TEXT                 Short tag appended to the run directory name\n  --anthropic-model TEXT        Model id when provider=anthropic\n  --allow-dirty                 Allow snapshotting an unclean tree via a full\n                                file-copy\n  --keep-worktrees              Do not remove per-suite worktrees after the run\n                                (debugging)\n  --help                        Show this message and exit.",
+      "cli eval show": "Usage: cli eval show [OPTIONS] RUN\n\n  Print the report.md for a run (by id or directory path).\n\nOptions:\n  --help  Show this message and exit.",
+      "cli eval suites": "Usage: cli eval suites [OPTIONS]\n\n  List available eval suites, or show one in detail.\n\nOptions:\n  --show TEXT  Show one suite in detail\n  --help       Show this message and exit.",
+      "cli images": "Usage: cli images [OPTIONS] COMMAND [ARGS]...\n\n  Build / load / publish the autosre proxy container images (rootless buildah).\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  build  Build the proxy images as ghcr.io/sddcinfo/<name>:<tag> with buildah.\n  load   Load built images into k3s containerd (offline deploy).\n  push   Publish images to ghcr.io/sddcinfo with buildah.",
+      "cli images build": "Usage: cli images build [OPTIONS]\n\n  Build the proxy images as ghcr.io/sddcinfo/<name>:<tag> with buildah.\n\nOptions:\n  --tag TEXT    Image tag (default: the package version).\n  --image TEXT  Build only these (default: all).\n  --help        Show this message and exit.",
+      "cli images load": "Usage: cli images load [OPTIONS]\n\n  Load built images into k3s containerd (offline deploy).\n\n  buildah lands images in the user's rootless containers storage; k3s uses its\n  own embedded containerd, so each image is exported to a docker-archive and\n  `sudo k3s ctr images import`ed (needs sudo - a deploy step, not a runtime).\n\nOptions:\n  --tag TEXT    Image tag (default: the package version).\n  --image TEXT  Load only these (default: all).\n  --help        Show this message and exit.",
+      "cli images push": "Usage: cli images push [OPTIONS]\n\n  Publish images to ghcr.io/sddcinfo with buildah.\n\n  Auth: set GH_TOKEN (a token carrying `write:packages`); this logs in over\n  stdin automatically. Otherwise any existing `buildah login` auth is used.\n\nOptions:\n  --tag TEXT    Image tag (default: the package version).\n  --image TEXT  Push only these (default: all).\n  --help        Show this message and exit.",
+      "cli k3s": "Usage: cli k3s [OPTIONS] COMMAND [ARGS]...\n\n  Manage autosre in k3s (vLLM + proxy + browser as k8s pods).\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  down    Remove the autosre k3s namespace (helm uninstall).\n  status  Show autosre pod and service status in k3s.\n  up      Deploy the autosre stack into k3s.",
+      "cli k3s down": "Usage: cli k3s down [OPTIONS]\n\n  Remove the autosre k3s namespace (helm uninstall).\n\nOptions:\n  --help  Show this message and exit.",
+      "cli k3s status": "Usage: cli k3s status [OPTIONS]\n\n  Show autosre pod and service status in k3s.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli k3s up": "Usage: cli k3s up [OPTIONS]\n\n  Deploy the autosre stack into k3s.\n\n  Delegates to the public ``meeting-scribe k3s deploy --stack autosre`` - the\n  meeting-scribe CLI owns the cluster lifecycle (helm + chart paths + operator\n  UID + preempt patch) so a blank box needs no private monorepo. Falls back to\n  the private ``sddc k3s deploy`` only if the public console isn't installed.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli keys": "Usage: cli keys [OPTIONS] COMMAND [ARGS]...\n\n  Manage SSH key pairs for operational remote access.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  agent-setup   Load the key into ssh-agent and configure ~/.ssh/config to...\n  agent-status  Show ssh-agent socket and loaded keys.\n  copy-command  Print the ssh-copy-id command to install a key on TARGET...\n  generate      Generate a passphrase-less SSH key pair for autosre...\n  list          List SSH key pairs in ~/.ssh.\n  show          Print the public key for NAME (default: autosre_ed25519).",
+      "cli keys agent-setup": "Usage: cli keys agent-setup [OPTIONS]\n\n  Load the key into ssh-agent and configure ~/.ssh/config to use it.\n\n  After running this once, ``ssh user@host`` will use the loaded key without\n  ``-i`` or per-host config entries.\n\nOptions:\n  -n, --name TEXT  Key name (default: autosre_ed25519)\n  --socket TEXT    Override ssh-agent socket path\n  --help           Show this message and exit.",
+      "cli keys agent-status": "Usage: cli keys agent-status [OPTIONS]\n\n  Show ssh-agent socket and loaded keys.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli keys copy-command": "Usage: cli keys copy-command [OPTIONS] TARGET\n\n  Print the ssh-copy-id command to install a key on TARGET (user@host).\n\n  Autosre does not run ssh-copy-id itself - installing a key requires the remote\n  password, which you should enter interactively.\n\nOptions:\n  -n, --name TEXT  Key name (default: autosre_ed25519)\n  --help           Show this message and exit.",
+      "cli keys generate": "Usage: cli keys generate [OPTIONS]\n\n  Generate a passphrase-less SSH key pair for autosre operations.\n\nOptions:\n  -n, --name TEXT             Key name (default: autosre_ed25519)\n  --type [ed25519|rsa|ecdsa]  Key algorithm\n  -c, --comment TEXT          Comment embedded in the public key\n  -f, --force                 Overwrite an existing key with this name\n  --help                      Show this message and exit.",
+      "cli keys list": "Usage: cli keys list [OPTIONS]\n\n  List SSH key pairs in ~/.ssh.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli keys show": "Usage: cli keys show [OPTIONS] [NAME]\n\n  Print the public key for NAME (default: autosre_ed25519).\n\nOptions:\n  --help  Show this message and exit.",
+      "cli mcp": "Usage: cli mcp [OPTIONS] COMMAND [ARGS]...\n\n  Manage MCP servers for web research.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  remove  Remove local MCP servers and restore built-in web tools.\n  setup   Set up local web research MCP servers for Claude Code.\n  status  Check MCP server status.",
+      "cli mcp remove": "Usage: cli mcp remove [OPTIONS]\n\n  Remove local MCP servers and restore built-in web tools.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli mcp setup": "Usage: cli mcp setup [OPTIONS]\n\n  Set up local web research MCP servers for Claude Code.\n\n  Installs local-only web fetch and search servers (no API keys needed). Uses\n  curl_cffi for browser TLS fingerprint impersonation and DuckDuckGo for search.\n  Optionally adds Brave Search if --brave-api-key is provided.\n\nOptions:\n  --brave-api-key TEXT  Also add Brave Search\n  --help                Show this message and exit.",
+      "cli mcp status": "Usage: cli mcp status [OPTIONS]\n\n  Check MCP server status.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli metrics": "Usage: cli metrics [OPTIONS]\n\n  Show vLLM inference metrics and proxy request analytics.\n\nOptions:\n  -n, --requests INTEGER  Number of recent requests to show\n  -f, --follow            Live-updating view (2s refresh)\n  --help                  Show this message and exit.",
+      "cli models": "Usage: cli models [OPTIONS] COMMAND [ARGS]...\n\n  Manage models for the current backend.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  list  List the recipes the k3s vLLM can serve, and the deployed model.\n  pull  Models are pulled by the k3s deployment, not the host.",
+      "cli models list": "Usage: cli models list [OPTIONS]\n\n  List the recipes the k3s vLLM can serve, and the deployed model.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli models pull": "Usage: cli models pull [OPTIONS] [MODEL]\n\n  Models are pulled by the k3s deployment, not the host.\n\n  k3s-only: weights are cached in the pod's HF mount by the deploy path\n  (``meeting-scribe gb10 pull-models`` / ``autosre k3s up``). Change the served\n  model by editing ``helm/autosre/values.yaml`` and running ``autosre k3s up``.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli perf": "Usage: cli perf [OPTIONS] COMMAND [ARGS]...\n\n  Concurrent-workload regression harness for the shared vLLM.\n\n  Drives translation (priority=-10) and coding (priority=10) workloads\n  simultaneously against the running vLLM on :8010, records per-workload\n  TTFT / TPS percentiles plus vLLM scheduler counters, and compares\n  against a committed named baseline under benchmarks/baselines/.\n\n  Exit codes:\n    0 - clean (within tolerance, or no baseline to compare)\n    1 - warn-only violations\n    2 - one or more fail-severity violations\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  approve-edit   Mint an approval token for a specific recipe edit without...\n  boot           Benchmark meeting-scribe cold-boot time.\n  compare        Re-run baseline comparison on a stored run JSON (offline).\n  list           List committed baselines and recent runs.\n  run            Run the concurrent-workload benchmark and compare against...\n  save-baseline  Promote a run to a committed baseline under...\n  show           Render a baseline's markdown to stdout.\n  smoke          Run end-to-end smoke tests against all meeting-scribe...",
+      "cli perf approve-edit": "Usage: cli perf approve-edit [OPTIONS]\n\n  Mint an approval token for a specific recipe edit without re-benching.\n\n  Companion to the PreToolUse recipe guard: an agent can suggest a recipe change\n  but cannot apply it until a fresh approval token exists for the exact post-\n  edit content.  ``save-baseline`` mints such tokens automatically after a\n  validated perf run; this command is the explicit human-consent path for\n  changes that are known safe or are about to be perf-validated in a separate\n  tuning loop.\n\n  The flow:\n\n  1. Agent proposes a change (--old-string / --new-string).\n  2. Operator runs this command, reviews the diff + list of\n     perf-sensitive params that will change, and either confirms\n     (interactive [y/N] prompt) or passes --yes.\n  3. Token is written keyed on hash(post-edit-content); any\n     subsequent Edit-tool call applying the exact same old/new\n     strings passes the PreToolUse recipe guard.\n\n  Example::\n\n      autosre perf approve-edit \\       --recipe\n      autosre/backends/recipes/qwen3.6-35b-a3b-nvfp4.yaml \\       --old-string\n      \"max_num_batched_tokens: 4096\" \\       --new-string\n      \"max_num_batched_tokens: 8192\"\n\nOptions:\n  --recipe TEXT          Path to the protected recipe YAML  [required]\n  --old-string TEXT      Exact substring to replace (same semantics as the Edit\n                         tool)  [required]\n  --new-string TEXT      Replacement substring (same semantics as the Edit tool)\n                         [required]\n  --yes                  Skip the interactive confirmation prompt (for scripted\n                         use)\n  --ttl-seconds INTEGER  Approval lifetime in seconds (default: 7200 = 2h)\n  --help                 Show this message and exit.",
+      "cli perf boot": "Usage: cli perf boot [OPTIONS]\n\n  Benchmark meeting-scribe cold-boot time.\n\n  Stops the service and compose stack, starts the service, and measures wall-\n  clock time until all backends are healthy. Isolates the run from the compose\n  watchdog timer.\n\nOptions:\n  -b, --baseline TEXT   Boot baseline name to compare against (without boot_\n                        prefix).\n  --save-baseline TEXT  Save result as a boot baseline with this name.\n  --no-compare          Skip baseline comparison.\n  --no-save             Don't write run result to disk.\n  --help                Show this message and exit.",
+      "cli perf compare": "Usage: cli perf compare [OPTIONS] RUN_PATH\n\n  Re-run baseline comparison on a stored run JSON (offline).\n\nOptions:\n  -b, --baseline TEXT  Baseline name to compare against.\n  --help               Show this message and exit.",
+      "cli perf list": "Usage: cli perf list [OPTIONS]\n\n  List committed baselines and recent runs.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli perf run": "Usage: cli perf run [OPTIONS]\n\n  Run the concurrent-workload benchmark and compare against a baseline.\n\nOptions:\n  -b, --baseline TEXT             Named baseline to compare against. Defaults to\n                                  the committed production baseline for\n                                  --profile shared; the dedicated profile has no\n                                  committed baseline yet, so it REQUIRES an\n                                  explicit --baseline or --no-compare.\n  --profile [shared|dedicated]    Workload profile. 'shared' = translation +\n                                  coding co-tenancy (the default, the committed\n                                  production envelope). 'dedicated' = coding +\n                                  audit-shaped ingest with NO translation phases\n                                  (run it against the dedicated overlay: scribe\n                                  at 0, util 0.78). --saturate-slots is ignored\n                                  in dedicated (no priority scheduling to\n                                  exercise).\n  -d, --duration INTEGER          Seconds per measured phase.\n  --coding-concurrency INTEGER    Parallel coding requests during contention.\n  --ingest-concurrency INTEGER    Parallel ingest requests in the dedicated\n                                  profile (16 mirrors the repo-audit client's\n                                  fan-out). Ignored in the shared profile.\n  --translation-rps FLOAT         Translation requests per second during\n                                  contention.\n  --saturate-slots                Add a saturation phase that forces priority\n                                  preemption.\n  --saturate-concurrency INTEGER  Coding concurrency for the --saturate-slots\n                                  phase. Sweep this (e.g. 8/16/24/32) to find\n                                  the dedicated-coding max_num_seqs knee.\n                                  Previously fixed at 16 in RunConfig.\n  --url TEXT                      Target a specific vLLM base URL (e.g. a\n                                  staging server http://<clusterip>:8015)\n                                  instead of the pinned production ClusterIP.\n                                  Redirects both the /v1/models probe and the\n                                  harness workload, and implies --no-proxy-check\n                                  (the :8011 proxy stays pinned to prod).\n  --no-proxy-check                Skip the :8011 proxy sanity check.\n  --no-save                       Don't write the run JSON/markdown to disk.\n  --no-compare                    Skip baseline comparison even if the baseline\n                                  exists.\n  --allow-contention              Bypass the GPU-contention preflight (meeting-\n                                  scribe ASR/TTS/diarize containers sharing the\n                                  GPU). Numbers will not be comparable to the\n                                  baseline.\n  --model TEXT                    Override the model id sent in chat-completion\n                                  payloads. Defaults to the hardcoded 3.5-INT4\n                                  id; set this when benching a different loaded\n                                  model (e.g. 3.6-FP8) against the running vLLM\n                                  endpoint.  When unset but an active backend is\n                                  detected, the id is auto-resolved from\n                                  `/v1/models` so a cold-swapped server doesn't\n                                  silently produce 4xx errors against the old\n                                  hardcoded id.\n  --lock-clocks / --no-lock-clocks\n                                  Pin the GPU graphics clock (floor == ceiling)\n                                  around the measured phases so boost/thermal\n                                  drift doesn't inflate run-to-run spread. Best-\n                                  effort: records locked=false and runs unlocked\n                                  if the privileged wrapper or sudo isn't\n                                  available.\n  --lock-clock-mhz INTEGER        Explicit graphics clock to lock to. Defaults\n                                  to the GPU's max supported clock.\n  --help                          Show this message and exit.",
+      "cli perf save-baseline": "Usage: cli perf save-baseline [OPTIONS] NAME\n\n  Promote a run to a committed baseline under benchmarks/baselines/.\n\nOptions:\n  --from PATH  Promote a specific run JSON (defaults to most recent).\n  --help       Show this message and exit.",
+      "cli perf show": "Usage: cli perf show [OPTIONS] NAME\n\n  Render a baseline's markdown to stdout.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli perf smoke": "Usage: cli perf smoke [OPTIONS]\n\n  Run end-to-end smoke tests against all meeting-scribe backends.\n\n  Tests each backend with a single request:\n    ASR (8003)         - audio transcription via /v1/chat/completions\n    TTS (8002)         - text-to-speech via /v1/audio/speech\n    Diarization (8001) - speaker diarization via /v1/diarize\n    Translation (8010) - JA\u2192EN translation via /v1/chat/completions\n\n  Exit codes: 0 = all pass, 2 = any failure.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli precommit": "Usage: cli precommit [OPTIONS]\n\n  Scan autosre working tree for sensitive data before commit.\n\n  Uses the vendored ``precommit_scanner`` module - no external tool required.\n  Flags credentials, private keys, MAC/IP leaks, and other block-level patterns.\n\nOptions:\n  -v, --verbose\n  --warn-only            Treat all hits as warnings (exit 0 even on block-level\n                         findings).\n  --include-all-tracked  Scan every tracked file (deep scan) instead of only the\n                         working tree.\n  --help                 Show this message and exit.",
+      "cli provision": "Usage: cli provision [OPTIONS] COMMAND [ARGS]...\n\n  Provision and manage GB10 node lifecycle.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  backup           Backup critical state on a GB10 node before wipe.\n  restore          Restore state and re-provision a GB10 node after wipe.\n  rolling-rebuild  Guided rolling rebuild of all configured GB10 nodes.\n  setup            Provision a GB10 node from vanilla DGX OS to...\n  sync-images      Copy saved Docker images between GB10 nodes.\n  sync-models      Copy HuggingFace models between GB10 nodes.\n  validate         Validate a GB10 node is properly provisioned.\n  wipe-all         Full wipe and rebuild of all GB10 nodes (destructive).",
+      "cli provision backup": "Usage: cli provision backup [OPTIONS] NODE_IP\n\n  Backup critical state on a GB10 node before wipe.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --help           Show this message and exit.",
+      "cli provision restore": "Usage: cli provision restore [OPTIONS] NODE_IP\n\n  Restore state and re-provision a GB10 node after wipe.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --help           Show this message and exit.",
+      "cli provision rolling-rebuild": "Usage: cli provision rolling-rebuild [OPTIONS]\n\n  Guided rolling rebuild of all configured GB10 nodes.\n\n  Rebuilds one node at a time. Cluster models degrade to a solo model during\n  each rebuild window.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli provision setup": "Usage: cli provision setup [OPTIONS] NODE_IP\n\n  Provision a GB10 node from vanilla DGX OS to production-ready.\n\n  Idempotent - safe to re-run on an already provisioned node.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --hf-token TEXT  HuggingFace API token for gated models\n  --help           Show this message and exit.",
+      "cli provision sync-images": "Usage: cli provision sync-images [OPTIONS] SOURCE_IP DEST_IP\n\n  Copy saved Docker images between GB10 nodes.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --help           Show this message and exit.",
+      "cli provision sync-models": "Usage: cli provision sync-models [OPTIONS] SOURCE_IP DEST_IP\n\n  Copy HuggingFace models between GB10 nodes.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --help           Show this message and exit.",
+      "cli provision validate": "Usage: cli provision validate [OPTIONS] NODE_IP\n\n  Validate a GB10 node is properly provisioned.\n\nOptions:\n  --ssh-user TEXT  SSH username\n  --help           Show this message and exit.",
+      "cli provision wipe-all": "Usage: cli provision wipe-all [OPTIONS]\n\n  Full wipe and rebuild of all GB10 nodes (destructive).\n\nOptions:\n  --help  Show this message and exit.",
+      "cli setup": "Usage: cli setup [OPTIONS]\n\n  Check the k3s vLLM stack is reachable.\n\n  k3s-only: the stack is deployed via helm (``autosre k3s up``); there is no\n  host backend to install.\n\nOptions:\n  -f, --force  Force reinstall\n  --help       Show this message and exit.",
+      "cli ssh": "Usage: cli ssh [OPTIONS] COMMAND [ARGS]...\n\n  Blessed remote-execution wrappers for GB10 / workstation nodes.\n\n  Use these instead of bare ``ssh`` in scripts and Claude Code sessions. They\n  route through :class:`autosre.infra.ssh.SSHRunner`, log to the XDG state dir,\n  and are exempt from the bare-SSH guard rule.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  exec  Run REMOTE_CMD on TARGET via the autosre SSH wrapper.",
+      "cli ssh exec": "Usage: cli ssh exec [OPTIONS] TARGET REMOTE_CMD...\n\n  Run REMOTE_CMD on TARGET via the autosre SSH wrapper.\n\n  Examples:\n\n      autosre ssh exec <user>@<host> -- docker info     autosre ssh exec <host>\n      --user <user> -- nvidia-smi\n\nOptions:\n  --user TEXT        SSH user (defaults to TARGET's user@ or current).\n  --key TEXT         Path to an SSH private key.\n  --timeout INTEGER  [default: 60]\n  --help             Show this message and exit.",
+      "cli start": "Usage: cli start [OPTIONS]\n\n  Scale the autosre vLLM up, wait for Ready, and warm it.\n\n  Refuses while the GPU is vacated for imagegen mode (run ``autosre dedicated\n  down`` to restore the coding stack first). If the stack is not deployed yet,\n  points at ``autosre k3s up``.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli status": "Usage: cli status [OPTIONS]\n\n  Show autosre pod + pinned-endpoint health (k3s).\n\nOptions:\n  -b, --backend [vllm]  Backend (vllm)\n  --help                Show this message and exit.",
+      "cli stop": "Usage: cli stop [OPTIONS]\n\n  Scale the autosre vLLM to 0 and wait for the pod to be gone (free the GPU).\n\n  k3s-only: this scales the ``autosre-vllm-local`` deployment to 0 and waits for\n  the pod to terminate, so the GB10 is genuinely freed. The proxy / codex /\n  browser pods (cheap, no GPU) stay up so ``autosre claude`` reports \"vLLM down\"\n  cleanly. The helm release is kept; full teardown is ``autosre k3s down``.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm": "Usage: cli swarm [OPTIONS] COMMAND [ARGS]...\n\n  Manage agent swarm (Claude Code agent teams).\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  launch     Launch an agent swarm with optional task template.\n  templates  List available task templates for agent swarms.",
+      "cli swarm launch": "Usage: cli swarm launch [OPTIONS]\n\n  Launch an agent swarm with optional task template.\n\n  The team size comes from the template (see ``swarm templates``); there is no\n  per-launch agent-count override.\n\n  Examples:\n    autosre swarm launch                                   # Local basic swarm\n    autosre swarm launch -t code-review                    # Local, code review template\n    autosre swarm launch -t incident-response -m nemotron-super\n    autosre swarm launch --provider=anthropic -t code-review\n    autosre swarm launch --provider=anthropic --anthropic-model=claude-opus-4-8\n\nOptions:\n  -t, --template [code-review|architecture-analysis|incident-response|content-generation|data-analysis]\n                                  Task template for the swarm\n  -m, --model TEXT                Override model (default from active server)\n  --provider [local|anthropic]    Which provider to route through: local vLLM\n                                  (default) or online Anthropic API\n  --anthropic-model TEXT          Model id for --provider=anthropic (default\n                                  claude-opus-4-8[1m])\n  --help                          Show this message and exit.",
+      "cli swarm templates": "Usage: cli swarm templates [OPTIONS]\n\n  List available task templates for agent swarms.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm-demo": "Usage: cli swarm-demo [OPTIONS] COMMAND [ARGS]...\n\n  Agent swarm demo targeting meeting-scribe.\n\n  Creates sandbox copies of meeting-scribe, launches Claude Code with agent\n  teams on the local LLM. Each run is timestamped.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  check  Check prerequisites and auto-start servers.\n  clean  Remove all demo run sandboxes.\n  run    Run a demo scenario (1-6).\n  runs   List past demo runs.\n  smoke  Quick smoke test - verify completion, tool calling, streaming.",
+      "cli swarm-demo check": "Usage: cli swarm-demo check [OPTIONS]\n\n  Check prerequisites and auto-start servers.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm-demo clean": "Usage: cli swarm-demo clean [OPTIONS]\n\n  Remove all demo run sandboxes.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm-demo run": "Usage: cli swarm-demo run [OPTIONS] [SCENARIO]\n\n  Run a demo scenario (1-6). Shows menu if no scenario given.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm-demo runs": "Usage: cli swarm-demo runs [OPTIONS]\n\n  List past demo runs.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli swarm-demo smoke": "Usage: cli swarm-demo smoke [OPTIONS]\n\n  Quick smoke test - verify completion, tool calling, streaming.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli test": "Usage: cli test [OPTIONS]\n\n  Send a test prompt to verify the server is working.\n\nOptions:\n  -p, --prompt TEXT  Test prompt to send\n  --help             Show this message and exit.",
+      "cli ui": "Usage: cli ui [OPTIONS]\n\n  Interactive TUI dashboard - status, benchmarks, demos.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli watch": "Usage: cli watch [OPTIONS]\n\n  Live introspection of the local vLLM instance + GB10 host.\n\n  Combines vLLM /metrics, docker-logs streaming, TCP client snapshot, nv-monitor\n  host metrics (GPU util/temp/power, CPU, RAM, swap), and the recent-request\n  JSONL log into one Rich live view. Press 'q' or Ctrl-C to exit.\n\n  Unlike `autosre metrics --follow`, this command tails the vLLM container log\n  so per-request HTTP events appear the moment vLLM handles them - not only when\n  the proxy / scribe finalizes its JSONL entry after the response completes. nv-\n  monitor surfaces GB10 unified-memory and Grace big.LITTLE signals that vLLM's\n  /metrics can't see.\n\nOptions:\n  --refresh FLOAT  Refresh interval in seconds.  [default: 1.0]\n  --port INTEGER   vLLM API port (also used for the TCP-client snapshot).\n                   [default: 8010]\n  --nv-url TEXT    nv-monitor Prometheus URL. Default matches `autosre start`'s\n                   headless launch (`nv-monitor -n -p 9100`).  [default:\n                   http://localhost:9100/metrics]\n  --help           Show this message and exit.",
+      "cli workflow": "Usage: cli workflow [OPTIONS] COMMAND [ARGS]...\n\n  Manage workflow registry entries for the model-swap machinery.\n\n  Workflows declare which recipe they currently depend on so that\n  :command:`autosre model swap` can preempt or refuse appropriately.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  list             List active workflow registrations after orphan / dead...\n  register         Register a workflow.\n  release          Release (remove) a workflow registration.\n  renew            Renew a workflow registration.\n  request-preempt  Ask a preemptible workflow to yield (writes its...",
+      "cli workflow list": "Usage: cli workflow list [OPTIONS]\n\n  List active workflow registrations after orphan / dead reconciliation.\n\nOptions:\n  --help  Show this message and exit.",
+      "cli workflow register": "Usage: cli workflow register [OPTIONS]\n\n  Register a workflow. Prints a JSON record of the registered entry.\n\nOptions:\n  --workflow TEXT                 [required]\n  --owner-pid INTEGER             [required]\n  --required-recipe TEXT          [required]\n  --preemptible / --non-preemptible\n                                  Preemptible workflows (e.g. ppt-craft) yield\n                                  to non-preemptible ones (e.g. meeting-scribe)\n                                  when a swap is requested.  [required]\n  --scope TEXT\n  --ttl INTEGER\n  --preempt-signal-path TEXT      Where to write the file that signals 'please\n                                  yield' (preemptible only).\n  --help                          Show this message and exit.",
+      "cli workflow release": "Usage: cli workflow release [OPTIONS]\n\n  Release (remove) a workflow registration.\n\nOptions:\n  --workflow TEXT      [required]\n  --owner-pid INTEGER  [required]\n  --help               Show this message and exit.",
+      "cli workflow renew": "Usage: cli workflow renew [OPTIONS]\n\n  Renew a workflow registration.\n\nOptions:\n  --workflow TEXT      [required]\n  --owner-pid INTEGER  [required]\n  --ttl INTEGER\n  --help               Show this message and exit.",
+      "cli workflow request-preempt": "Usage: cli workflow request-preempt [OPTIONS]\n\n  Ask a preemptible workflow to yield (writes its preempt-signal file).\n\nOptions:\n  --workflow TEXT      [required]\n  --owner-pid INTEGER  [required]\n  --requested-by TEXT  [required]\n  --help               Show this message and exit."
+    }
+  },
+  "modules": {
+    "autosre.backends.vllm": {
+      "Backend": {
+        "attrs": {
+          "api_port": {
+            "kind": "classvar",
+            "value": 8080
+          },
+          "check_requirements": {
+            "kind": "method",
+            "signature": "(self) -> tuple[bool, list[str]]"
+          },
+          "data_dir": {
+            "kind": "property"
+          },
+          "default_model": {
+            "kind": "classvar",
+            "value": ""
+          },
+          "description": {
+            "kind": "classvar",
+            "value": "Base backend"
+          },
+          "get_api_url": {
+            "kind": "method",
+            "signature": "(self) -> str"
+          },
+          "get_claude_env": {
+            "kind": "method",
+            "signature": "(self) -> dict[str, str]"
+          },
+          "get_claude_model_arg": {
+            "kind": "method",
+            "signature": "(self, model: str) -> str"
+          },
+          "get_model_id": {
+            "kind": "method",
+            "signature": "(self, model_key: str) -> str"
+          },
+          "is_healthy": {
+            "kind": "method",
+            "signature": "(self) -> bool"
+          },
+          "models": {
+            "kind": "classvar",
+            "value": {}
+          },
+          "name": {
+            "kind": "classvar",
+            "value": "base"
+          },
+          "setup": {
+            "kind": "method",
+            "signature": "(self, force: bool = False, **kwargs: object) -> bool"
+          },
+          "status": {
+            "kind": "method",
+            "signature": "(self) -> dict[str, object]"
+          }
+        },
+        "kind": "class",
+        "qualname": "Backend"
+      },
+      "VllmBackend": {
+        "attrs": {
+          "api_port": {
+            "kind": "classvar",
+            "value": 8010
+          },
+          "assert_running_vllm_matches_recipe": {
+            "kind": "method",
+            "signature": "(recipe: 'dict[str, Any]', api_port: 'int' = 8010, head_node: 'Any' = None) -> 'list[str]'"
+          },
+          "check_requirements": {
+            "kind": "method",
+            "signature": "(self) -> 'tuple[bool, list[str]]'"
+          },
+          "codex_proxy_port": {
+            "kind": "classvar",
+            "value": 8012
+          },
+          "data_dir": {
+            "kind": "property"
+          },
+          "default_model": {
+            "kind": "classvar",
+            "value": "qwen3.6-nvfp4"
+          },
+          "description": {
+            "kind": "classvar",
+            "value": "vLLM on GB10 (k3s pod, NVFP4)"
+          },
+          "get_api_url": {
+            "kind": "method",
+            "signature": "(self) -> 'str'"
+          },
+          "get_claude_env": {
+            "kind": "method",
+            "signature": "(self) -> 'dict[str, str]'"
+          },
+          "get_claude_model_arg": {
+            "kind": "method",
+            "signature": "(self, model: 'str') -> 'str'"
+          },
+          "get_codex_env": {
+            "kind": "method",
+            "signature": "(self) -> 'dict[str, str]'"
+          },
+          "get_codex_proxy_port": {
+            "kind": "method",
+            "signature": "(self) -> 'int'"
+          },
+          "get_model_id": {
+            "kind": "method",
+            "signature": "(self, model_key: str) -> str"
+          },
+          "is_healthy": {
+            "kind": "method",
+            "signature": "(self) -> 'bool'"
+          },
+          "models": {
+            "kind": "classvar",
+            "value": {
+              "qwen3-vl-32b-fp8": "Qwen/Qwen3-VL-32B-Instruct-FP8",
+              "qwen3.6-fp8": "Qwen/Qwen3.6-35B-A3B-FP8",
+              "qwen3.6-nvfp4": "nvidia/Qwen3.6-35B-A3B-NVFP4"
+            }
+          },
+          "name": {
+            "kind": "classvar",
+            "value": "vllm"
+          },
+          "proxy_port": {
+            "kind": "classvar",
+            "value": 8011
+          },
+          "setup": {
+            "kind": "method",
+            "signature": "(self, force: 'bool' = False, **_kwargs: 'object') -> 'bool'"
+          },
+          "status": {
+            "kind": "method",
+            "signature": "(self) -> 'dict[str, object]'"
+          },
+          "warn_on_recipe_drift": {
+            "kind": "method",
+            "signature": "(recipe: 'dict[str, Any]', api_port: 'int' = 8010, head_node: 'Any' = None) -> 'None'"
+          }
+        },
+        "kind": "class",
+        "qualname": "VllmBackend"
+      },
+      "annotations": {
+        "kind": "constant",
+        "qualname": null,
+        "value": "<repr:_Feature:_Feature((3, 7, 0, 'beta', 1), None, 16777216)>"
+      },
+      "get_codex_url": {
+        "kind": "callable",
+        "qualname": "get_codex_url",
+        "signature": "(proxy_port: 'int' = 8012) -> 'str'"
+      },
+      "get_proxy_url": {
+        "kind": "callable",
+        "qualname": "get_proxy_url",
+        "signature": "(proxy_port: 'int' = 8011) -> 'str'"
+      },
+      "get_vllm_url": {
+        "kind": "callable",
+        "qualname": "get_vllm_url",
+        "signature": "(proxy_port: 'int | None' = None) -> 'str'"
+      },
+      "logger": {
+        "kind": "constant",
+        "qualname": null,
+        "value": "<repr:Logger:<Logger autosre.backends.vllm (WARNING)>>"
+      }
+    },
+    "autosre.cli": {
+      "BackendType": {
+        "attrs": {
+          "VLLM": {
+            "kind": "classvar",
+            "value": "<BackendType>"
+          }
+        },
+        "kind": "class",
+        "qualname": "BackendType"
+      },
+      "OPUS_1M": {
+        "kind": "constant",
+        "qualname": null,
+        "value": "claude-opus-4-8[1m]"
+      },
+      "backends": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "bench": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "claude": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "cli": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "cluster": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "codex": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "configure": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_aidp_up": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_down": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_group": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_imagegen_up": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_reconcile": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_status": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "dedicated_up": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "demo": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "detect_platform": {
+        "kind": "callable",
+        "qualname": "detect_platform",
+        "signature": "() -> autosre.backends.base.BackendType"
+      },
+      "dropbox": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "eval_group": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "get_backend": {
+        "kind": "callable",
+        "qualname": "get_backend",
+        "signature": "(backend_type: autosre.backends.base.BackendType | str | None = None, active_state: dict[str, object] | None = None) -> autosre.backends.base.Backend"
+      },
+      "images": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "k3s": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "keys": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "mcp": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "metrics": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "models": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "models_list": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "models_pull": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "perf": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "precommit": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "provision": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "setup": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "ssh_group": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "start": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "status": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "stop": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "swarm": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "swarm_demo": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "swarm_launch": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "swarm_templates": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "test": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "tui": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "watch": {
+        "kind": "click.Command",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      },
+      "workflow": {
+        "kind": "click.Group",
+        "qualname": null,
+        "signature": "(*args: 't.Any', **kwargs: 't.Any') -> 't.Any'"
+      }
+    },
+    "autosre.tui": {
+      "annotations": {
+        "kind": "constant",
+        "qualname": null,
+        "value": "<repr:_Feature:_Feature((3, 7, 0, 'beta', 1), None, 16777216)>"
+      },
+      "console": {
+        "kind": "constant",
+        "qualname": null,
+        "value": "<repr:Console:<console width=80 None>>"
+      },
+      "main": {
+        "kind": "callable",
+        "qualname": "main",
+        "signature": "() -> 'None'"
+      },
+      "render_menu": {
+        "kind": "callable",
+        "qualname": "render_menu",
+        "signature": "() -> 'None'"
+      }
+    }
+  }
+}

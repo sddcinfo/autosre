@@ -1,0 +1,79 @@
+# autosre aidp overlay - the AI Data Platform demo profile.
+#
+# Apply alongside the base values (order matters; this wins):
+# helm upgrade autosre -n autosre -f values.yaml -f values-aidp.yaml
+# Driven by `autosre dedicated aidp-up` (which also scales meeting-scribe to 0
+# and gates on rollout + /v1/models readiness). Restore with
+# `autosre dedicated down` (re-applies base values, scales scribe back).
+#
+# Premise: the GB10 runs the aidp demo stack (Trino, Elasticsearch, Milvus GPU,
+# Spark RAPIDS jobs, embedding vLLM) NEXT TO this 35B, and meeting-scribe is
+# scaled to 0. The 35B is the RAG generation backend, not the sole tenant, so
+# unlike the coding overlay this one SHRINKS the vLLM claim: 0.60 -> 0.40
+# (~48 GB of the 121 GB unified pool) to leave roughly 60 GB for the data
+# stack plus OS headroom (see the aidp repo memory budget).
+#
+# NOTE: extraArgs is a LIST - a Helm `-f` overlay REPLACES it wholesale (no
+# merge), so the full set is restated here, identical to base MINUS
+# `--scheduling-policy=priority` (no translate workload to protect).
+#
+# PINNED to NVFP4 (2026-07-17), explicitly and isolated from the base revert:
+# base values.yaml reverted the shared translation vLLM to FP8 after the NVFP4
+# checkpoint's Marlin MoE reduction crashed under load, but this demo profile's
+# 0.40 memory budget was tuned for NVFP4's smaller weight footprint (FP8's
+# larger weights would not fit at 0.40 and vLLM would OOM at boot). AIDP is a
+# separately-activated demo, not the crashing translation path, so it stays on
+# NVFP4 here rather than inheriting the base flip; it therefore still carries
+# the Marlin crash risk under sustained load. Moving AIDP to FP8 (new recipe +
+# re-tuned memory budget) is a tracked follow-up, not done here.
+
+images:
+  vllm:
+    repository: vllm/vllm-openai
+    digest: sha256:a077e08c038ab513e3c663f1b11f207c8673a0a004a58f7f58cc36754fe7aeb6
+
+vllm:
+  model:
+    # Pinned explicitly (base values.yaml no longer defaults to NVFP4).
+    id: nvidia/Qwen3.6-35B-A3B-NVFP4
+    # 0.40 * 121 GB = ~48 GB: NVFP4 weights ~20 GB + KV/activations ~28 GB.
+    # The data stack (ES + Trino heaps, Milvus GPU pool, embed slice, Spark
+    # jobs) lives in the reclaimed ~24 GB plus scribe's freed reservation.
+    gpuMemoryUtilization: "0.40"
+    # REQUIRED with 0.40: the KV pool cannot hold a 262144-token sequence and
+    # vLLM refuses to boot ("max seq len larger than KV cache"). 64k is ample
+    # for RAG prompts (~4k context) and agentic SQL sessions.
+    maxModelLen: 65536
+    kvCacheDtype: fp8
+    # Empty: vLLM auto-detects modelopt_mixed from the NVFP4 checkpoint. Do
+    # NOT set fp8, it mismatches the NVFP4 weights.
+    quantization: ""
+    maxNumSeqs: 4
+    # Base value: RAG generation is bursty single-user in the demo; there is
+    # no long-prefill contention worth a bigger chunked-prefill budget.
+    maxNumBatchedTokens: 4096
+    extraArgs:
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser=qwen3_coder"
+      - "--reasoning-parser=qwen3"
+      - "--enable-prefix-caching"
+      - "--enable-chunked-prefill"
+      - "--load-format=fastsafetensors"
+      # NO --scheduling-policy=priority - nothing to preempt with scribe at 0.
+  # No preempt ConfigMap/mount in aidp mode, so the aidp `helm upgrade` needs
+  # NO `--set-file vllm.preempt.patchPy=...`.
+  preempt:
+    enabled: false
+  # Pinned explicitly alongside images.vllm.digest above (base values.yaml env
+  # no longer carries VLLM_USE_DEEP_GEMM once reverted to FP8).
+  env:
+    VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+    CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+    VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+    VLLM_USE_DEEP_GEMM: "0"
+  # Scribe is scaled to 0 but its Service still resolves with empty endpoints,
+  # so the gate script's DNS-absent skip cannot tell "gone" from "not ready".
+  # An empty list disables the gate at render time (list overlays REPLACE
+  # wholesale, fully emptying waitForReady rather than merging).
+  startupGate:
+    waitForReady: []

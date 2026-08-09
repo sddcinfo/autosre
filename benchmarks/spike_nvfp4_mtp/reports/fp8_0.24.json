@@ -1,0 +1,152 @@
+{
+  "config": "fp8_0.24",
+  "util": "(default)",
+  "image": "vllm/vllm-openai:v0.24.0-aarch64-cu129-ubuntu2404",
+  "model_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+  "args": [
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--kv-cache-dtype",
+    "fp8",
+    "--max-num-seqs",
+    "4",
+    "--max-num-batched-tokens",
+    "4096",
+    "--attention-backend",
+    "flashinfer",
+    "--quantization",
+    "fp8",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser=qwen3_coder",
+    "--reasoning-parser=qwen3",
+    "--enable-prefix-caching",
+    "--enable-chunked-prefill",
+    "--load-format=fastsafetensors"
+  ],
+  "pre_host": {
+    "mem_available_gb": 115.95,
+    "swap_used_gb": 1.43,
+    "load1": 0.44
+  },
+  "cluster_ip": "10.106.171.120",
+  "ready": true,
+  "memory": {
+    "model_weights_gib": null,
+    "available_kv_gib": 54.76,
+    "kv_cache_tokens": 5439488.0,
+    "max_concurrency": 20.75
+  },
+  "fp4_nan": false,
+  "lm_head_ok": true,
+  "log_tail": ":38:17 [launcher.py:46] Route: /metrics, Methods: GET\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /tokenize, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /detokenize, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/models, Methods: GET\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /ping, Methods: GET\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /ping, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /invocations, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/chat/completions, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/responses, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/completions, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/messages, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /generative_scoring, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/completions/render, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=1) INFO 07-01 07:38:17 [launcher.py:46] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=1) INFO:     Started server process [1]\n(APIServer pid=1) INFO:     Waiting for application startup.\n(APIServer pid=1) INFO:     Application startup complete.\n(APIServer pid=1) INFO:     10.244.1.1:48058 - \"GET /health HTTP/1.1\" 200 OK\n(APIServer pid=1) INFO:     10.244.1.1:51256 - \"GET /health HTTP/1.1\" 200 OK",
+  "steady_host": {
+    "mem_available_gb": 17.95,
+    "swap_used_gb": 1.53,
+    "load1": 1.07
+  },
+  "served_model_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+  "perf": {
+    "timestamp": "20260701T163823",
+    "config": {
+      "duration_seconds": 45,
+      "warmup_seconds": 15,
+      "translation_concurrency": 1,
+      "translation_rps": 2.0,
+      "coding_concurrency": 2,
+      "saturate_slots": false,
+      "saturate_concurrency": 16,
+      "run_proxy_check": false,
+      "vllm_url": "http://10.106.171.120:8015",
+      "proxy_url": "http://10.96.0.31:8011",
+      "model_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "lock_clocks": true,
+      "lock_clock_mhz": null
+    },
+    "environment": {
+      "hostname": "gb10",
+      "platform": "Linux-6.17.0-1021-nvidia-aarch64-with-glibc2.39",
+      "python": "3.14.4",
+      "model_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "autosre_sha": "469cdc7",
+      "gpu": "NVIDIA GB10",
+      "gpu_clock_actual_mhz": 2411,
+      "gpu_throttle_reasons": "0x0000000000000000",
+      "recipe_hashes": {},
+      "gpu_clock_locked": true,
+      "gpu_clock_mhz_locked": 3003
+    },
+    "phases": [
+      {
+        "workload": "translation",
+        "phase": "isolated",
+        "samples": 141,
+        "ttft_p50_ms": 111.4,
+        "ttft_p95_ms": 115.5,
+        "ttft_p99_ms": 117.3,
+        "tps_p50": 52.27,
+        "tps_p95": 54.49,
+        "tps_agg": 33.88,
+        "errors": 0,
+        "wall_seconds": 45.27
+      },
+      {
+        "workload": "coding",
+        "phase": "isolated",
+        "samples": 22,
+        "ttft_p50_ms": 276.2,
+        "ttft_p95_ms": 303.5,
+        "ttft_p99_ms": 303.8,
+        "tps_p50": 43.98,
+        "tps_p95": 55.6,
+        "tps_agg": 71.44,
+        "errors": 0,
+        "wall_seconds": 62.8
+      },
+      {
+        "workload": "translation",
+        "phase": "contention",
+        "samples": 89,
+        "ttft_p50_ms": 152.9,
+        "ttft_p95_ms": 161.4,
+        "ttft_p99_ms": 181.5,
+        "tps_p50": 32.05,
+        "tps_p95": 33.35,
+        "tps_agg": 18.2,
+        "errors": 0,
+        "wall_seconds": 53.02
+      },
+      {
+        "workload": "coding",
+        "phase": "contention",
+        "samples": 16,
+        "ttft_p50_ms": 301.5,
+        "ttft_p95_ms": 438.8,
+        "ttft_p99_ms": 439.9,
+        "tps_p50": 28.41,
+        "tps_p95": 39.19,
+        "tps_agg": 50.34,
+        "errors": 0,
+        "wall_seconds": 53.02
+      }
+    ],
+    "scheduler": {
+      "preemptions_delta": 0,
+      "kv_cache_pct_peak": 0.006,
+      "requests_running_peak": 3.0,
+      "requests_waiting_peak": 0.0,
+      "queue_time_avg_ms": 2.3,
+      "prefix_cache_hit_pct": 69.7
+    },
+    "proxy_sanity": null
+  },
+  "ok": true,
+  "finished_host": {
+    "mem_available_gb": 17.15,
+    "swap_used_gb": 1.51,
+    "load1": 3.79
+  }
+}

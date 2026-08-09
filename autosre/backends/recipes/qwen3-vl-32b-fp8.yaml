@@ -1,0 +1,91 @@
+# Qwen3-VL-32B-Instruct-FP8 - ppt-craft canonical recipe.
+#
+# Apache-2.0, native Alibaba fine-grained FP8 (block 128), dense 32B
+# multimodal. Source HF card:
+# https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-FP8
+# vLLM ≥ 0.19.1rc1.dev337+g17d87168d (same SM121 watermark as the
+# qwen3.6 recipe - Triton FP8 fallback for the SM121 CUTLASS block-FP8
+# NaN bug is in vllm/vllm-openai:latest from 2026-04-25).
+#
+# Memory footprint: 32B weights + ~1.5 GB vision encoder + KV cache.
+# At gpu_memory_utilization=0.55 (~63 GB budget) this leaves headroom
+# for the slide-image embedding cache and the LibreOffice render
+# container running alongside ppt-craft.
+#
+# docker_image is :latest pending the recipe-lockdown step. The
+# digest pin is captured during baselining on GB10 (the implementer
+# runs `docker pull vllm/vllm-openai:latest` and substitutes the
+# resolved digest here before merge). The same lockdown step also
+# generates `manifests/qwen3-vl-32b-fp8.sha256.json` from the HF cache.
+
+model_key: qwen3-vl-32b-fp8
+model_id: Qwen/Qwen3-VL-32B-Instruct-FP8
+model_revision: pending-lockdown  # pinned at recipe lockdown
+short_name: Qwen3-VL-32B-FP8
+description: "Qwen3-VL-32B dense FP8 (ppt-craft visual critic + storyline)"
+
+docker_image: "vllm/vllm-openai:latest"  # → @sha256:<digest> at recipe lockdown
+
+mode: solo
+tensor_parallel: 1
+max_model_len: 131072         # half native 256K - slides don't need 256K
+                              # halves KV cache footprint
+gpu_memory_utilization: 0.55  # tighter than qwen3.6's 0.70 to leave room
+                              # for vision encoder + multimodal-embedding cache
+
+max_num_seqs: 8               # critic is batch-friendly (independent slides)
+max_num_batched_tokens: 8192  # 1280x784 slide ≈ 3-4K tokens after MAX_PIXELS
+
+kv_cache_dtype: fp8           # same SM121 Triton-fallback path as qwen3.6
+quantization: fp8
+
+# attention_backend: flashinfer is REQUIRED on GB10 SM121 + FP8 per
+# NVIDIA forum thread 366822 - same constraint as qwen3.6. Triton FP8
+# MoE fallback path applies to the vision encoder's FFN as well.
+attention_backend: flashinfer
+
+extra_args:
+  - "--enable-prefix-caching"      # template/storyline prompts repeat across slides
+  - "--enable-chunked-prefill"     # required for max_num_batched_tokens to apply
+  - "--async-scheduling"           # vLLM recipes recommendation for VL families
+  - "--limit-mm-per-prompt"
+  - 'image=8,video=0'              # 8 images per request, video off (slides-only)
+  - "--mm-processor-kwargs"
+  - '{"max_pixels": 1003520, "min_pixels": 200704}'  # 1280x784 cap, 448x448 floor
+  - "--mm-encoder-tp-mode=data"    # vLLM recipes recommendation
+  - "--mm-processor-cache-type=shm"
+  - "--load-format=fastsafetensors"
+  - "--scheduling-policy=priority" # parity with qwen3.6 - critic batch is low-prio
+  # `--trust-remote-code` is DELIBERATELY ABSENT. vLLM ships a native
+  # `qwen3_vl` model class (vllm.model_executor.models.qwen3_vl); the HF
+  # card says trust_remote_code=True is required for *Transformers*, but
+  # vLLM's native impl doesn't need it. Recipe lockdown verifies the
+  # pinned vllm-openai digest contains qwen3_vl in its model registry.
+  # NB: --enable-auto-tool-choice / --tool-call-parser=qwen3_coder /
+  # --reasoning-parser=qwen3 are deliberately ABSENT - Qwen3-VL ships a
+  # different tokenizer/processor and the qwen3_coder parser misbinds.
+
+# Production hardening env vars - REQUIRED on GB10 SM121 + FP8 per the
+# 2026-04-18/19 cuBLAS_STATUS_INTERNAL_ERROR investigation (same as
+# qwen3.6 recipe). The cuBLAS + Marlin cascade is platform-level, not
+# model-level.
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+  VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+  # VL-specific (Qwen3-VL HF card):
+  VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+  MAX_PIXELS: "1003520"           # processor default for slide-class input
+  VIDEO_MAX_PIXELS: "50176"
+  FPS_MAX_FRAMES: "12"
+
+capabilities:
+  tool_calling: false                # no qwen3_coder parser binding
+  reasoning: false                   # Instruct variant (not Thinking)
+  multimodal: true
+  multimodal_modalities: ["image"]   # video disabled via limit-mm-per-prompt
+  max_context: 131072
+  active_params: "32B"
+  total_params: "32B"
+
+best_for: "ppt-craft visual critique + slide storyline (multimodal)"

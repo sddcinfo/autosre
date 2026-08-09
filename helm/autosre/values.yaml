@@ -1,0 +1,251 @@
+# autosre Helm chart - production defaults for k3s on GB10 (aarch64 + NVIDIA Blackwell)
+#
+# Architecture: all four autosre runtime components run as k8s pods.
+# Host clients (TUI, CLI) reach them via ClusterIPs - k3s iptables makes
+# ClusterIPs reachable from the host without NodePort.
+# autosre.service is disabled when k3s mode is active (autosre k3s enable).
+
+images:
+  vllm:
+    # Digest-pinned to the FP8-era vLLM 0.22.0 aarch64 image (SM121), restored
+    # 2026-07-17. The NVFP4 checkpoint's routed MoE runs the Marlin FP4 kernel on
+    # SM121, whose reduction faults under load (moe_sum -> EngineDeadError). Newer
+    # stock vLLM does NOT fix it: 0.24.0/0.25.1 break FP8 too (CUTLASS scaled_mm
+    # "Error Internal" on sm_121, unfixable by flags: --moe-backend marlin /
+    # VLLM_TEST_FORCE_FP8_MARLIN / VLLM_DISABLED_KERNELS / --enforce-eager all
+    # still crash), and NVFP4 b12x needs CUDA 13 which no stock aarch64 image
+    # ships with the b12x kernels. So translation stays on the known-good FP8 that
+    # served production 2026-04-25 through 2026-07-01. Latest-vLLM + NVFP4 requires
+    # a custom sm_121a / CUDA-13 source build (AEON-style), tracked as a follow-up.
+    # The autosre.image helper uses `digest` when set (ignoring `tag`; the tag
+    # below is stale from the NVFP4 era, unused while digest is set).
+    repository: vllm/vllm-openai
+    tag: "v0.24.0-aarch64-cu129-ubuntu2404"
+    digest: sha256:0fec7ec5f3e6bc168e54899935fb0557da908a4832a1dbc88e2debcf2f889416
+    pullPolicy: IfNotPresent
+  browser:
+    # Upstream browserless; pinned by digest for reproducibility (`latest`
+    # drifts). `tag` is human-readable only; the autosre.image helper uses
+    # `digest` when set. Manifest digest of the :latest pulled and validated
+    # on this box 2026-06-10. To upgrade: pull new image, re-validate the
+    # browser MCP tools, then update the digest here.
+    repository: ghcr.io/browserless/chromium
+    tag: latest
+    digest: sha256:4b16f7457a429ef5cee56f407913400cccf2e34e88398507d7ead252a221a281
+    pullPolicy: IfNotPresent
+  proxy:
+    # Published to ghcr by `autosre images build/push`; built locally for offline
+    # via `autosre images build && load`. IfNotPresent serves both (containerd
+    # holds the same ghcr-qualified tag whether pulled or locally loaded). Tag
+    # tracks the chart appVersion.
+    repository: ghcr.io/sddcinfo/autosre-proxy
+    tag: "2.0.0"
+    pullPolicy: IfNotPresent
+  codexProxy:
+    repository: ghcr.io/sddcinfo/autosre-codex-proxy
+    tag: "2.0.0"
+    pullPolicy: IfNotPresent
+  filebrowser:
+    # Public upstream image. IfNotPresent so a blank ONLINE box pulls it (the
+    # always-on dropbox pod needs it); offline boxes have it pre-imported.
+    repository: docker.io/filebrowser/filebrowser
+    tag: v2.32.0
+    pullPolicy: IfNotPresent
+
+# --- vLLM (Qwen3.6-35B-A3B-FP8, production recipe) ---
+vllm:
+  replicaCount: 1
+  port: 8010
+  model:
+    id: Qwen/Qwen3.6-35B-A3B-FP8
+    maxModelLen: 262144
+    # 0.60 (lowered from 0.70): with meeting-scribe running, the 0.70 reservation
+    # plus live ASR/TTS GPU allocations (esp. TTS cold CUDA-graph capture) exhausted
+    # the GB10 unified pool, so the driver denied ASR allocs (NV_ERR_NO_MEMORY) and
+    # ASR stalled mid-meeting. 0.60 leaves headroom for the concurrent scribe
+    # footprint; validated live (15 GiB free, 0 NV_ERR). Drop to 0.55 if it recurs.
+    gpuMemoryUtilization: "0.60"
+    kvCacheDtype: fp8
+    # Native Qwen-published FP8 checkpoint, no calibration needed. Explicit
+    # fp8 quantization avoids the NVFP4 checkpoint's Marlin weight-only MoE
+    # path, which faults under load on SM121 (moe_sum -> EngineDeadError).
+    quantization: fp8
+    maxNumSeqs: 4
+    maxNumBatchedTokens: 4096
+    attentionBackend: flashinfer
+    extraArgs:
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser=qwen3_coder"
+      - "--reasoning-parser=qwen3"
+      - "--enable-prefix-caching"
+      - "--enable-chunked-prefill"
+      - "--load-format=fastsafetensors"
+      - "--scheduling-policy=priority"
+  # Priority-preemption monkeypatch for the shared coder. --scheduling-policy=
+  # priority alone only reorders the WAITING queue; this pre-hook on
+  # Scheduler.schedule evicts a running low-priority (coding, +10) request to
+  # admit a waiting high-priority (translation, -10) one, so live translation is
+  # never starved under coding load. The .py is dropped at pyDir and a generated
+  # .pth in the image's site-packages auto-imports it at interpreter start.
+  # patchPy is streamed in at deploy time via `helm --set-file` from the single
+  # source autosre/backends/vllm_priority_preempt.py (no duplicated copy).
+  preempt:
+    enabled: true
+    pyDir: /opt/autosre
+    # site-packages of the vLLM IMAGE's python where *.pth auto-load. This is the
+    # upstream vllm/vllm-openai image's interpreter (python 3.12 today), NOT our
+    # 3.14 app stack - update only if that image's python minor version changes.
+    sitePackagesDir: /usr/local/lib/python3.12/dist-packages
+    patchPy: ""  # injected via `helm --set-file` (see deploy.py)
+  env:
+    # Required on GB10 SM121: prevents cuBLAS MoE gate errors under concurrent prefill
+    VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+    CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+    VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+    # Grant GPU access without claiming nvidia.com/gpu resource (GB10 exposes count=1)
+    NVIDIA_VISIBLE_DEVICES: "all"
+    NVIDIA_DISABLE_REQUIRE: "1"
+    # NOTE: HF offline vars (HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE / HF_HUB_CACHE)
+    # are intentionally NOT here - the deployment template hardcodes them after
+    # this map so 100%-offline is mandatory and cannot be overridden from values
+    # or a recipe. Do not re-add them here.
+  resources:
+    limits:
+      cpu: "8"
+      memory: "110Gi"
+    requests:
+      cpu: "2"
+      memory: "8Gi"
+  # Cold-boot stagger, ASR only, per the approved boot order (ASR first,
+  # translate next). tts is deliberately absent: it is idle-scaled by design,
+  # so its Service resolves but never answers, and would burn the whole
+  # deadline. pyannote is deliberately absent too: it is a small model that
+  # loads concurrently without storm risk, and may be disabled outright.
+  startupGate:
+    waitForReady:
+      - http://meeting-scribe-vllm-asr.meeting-scribe.svc.cluster.local:8003/health
+    deadlineSeconds: 600
+
+# --- browserless/chromium ---
+browser:
+  replicaCount: 1
+  port: 3010
+  # Host path mounted at /recordings so the host MCP can discover finished
+  # .webm files. Empty => emptyDir (recordings stay in-pod; opt-in POC only).
+  recordingHostPath: ""
+  resources:
+    limits:
+      cpu: "4"
+      memory: "4Gi"
+    requests:
+      cpu: "1"
+      memory: "2Gi"
+
+# --- Anthropic API proxy (Claude Code → vLLM bridge) ---
+proxy:
+  replicaCount: 1
+  port: 8011
+  # hostPath where the proxy writes proxy-requests.jsonl; read host-side by
+  # `autosre watch`. Must exist + be writable by runAsUser (mirrors dropbox).
+  requestLogDir: /data/autosre
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  resources:
+    limits:
+      cpu: "1"
+      memory: "512Mi"
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+
+# --- OpenAI Responses-API proxy (Codex CLI → vLLM bridge) ---
+codexProxy:
+  replicaCount: 1
+  port: 8012
+  resources:
+    limits:
+      cpu: "1"
+      memory: "512Mi"
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+
+# --- Dropbox (TLS+password proxy + filebrowser sidecar) ---
+# Single Pod with two containers so filebrowser stays loopback-only inside the
+# pod's network namespace. The proxy's upstream is hardcoded to 127.0.0.1 in
+# autosre.dropbox.config.DropboxConfig; do NOT split into separate pods unless
+# you first add upstream-host + filebrowser auth.
+dropbox:
+  enabled: true
+  replicaCount: 1
+  listenPort: 8443
+  upstreamPort: 18443
+  dataDir: /data/dropbox  # hostPath mount; must exist as <operator>:<operator>
+  nodePort: 30443         # operator-facing https://gb10:30443/
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  resources:
+    proxy:
+      limits: { cpu: "1", memory: "512Mi" }
+      requests: { cpu: "50m", memory: "128Mi" }
+    filebrowser:
+      limits: { cpu: "1", memory: "512Mi" }
+      requests: { cpu: "50m", memory: "128Mi" }
+
+# HuggingFace model cache - shared HostPath so models survive pod restarts
+huggingface:
+  hostPath: /data/huggingface
+
+# Shared memory for vLLM (mirrors shm_size: 16g in docker-compose)
+shmSize: 16Gi
+
+# Services - all ClusterIP (host-reachable via k3s iptables, no NodePort needed)
+# EXCEPT dropbox.proxy which is NodePort to preserve LAN-operator access on the
+# appliance's primary IP (the dropbox proxy was previously bound to host 0.0.0.0).
+#
+# ClusterIPs are PINNED (appliance-wide static registry, mirrored by the
+# autosre.config K3S_* constants and the meeting-scribe chart):
+#
+#   meeting-scribe-pyannote   10.96.0.21:8001
+#   meeting-scribe-tts        10.96.0.22:8002
+#   meeting-scribe-vllm-asr   10.96.0.23:8003
+#   meeting-scribe-tts-trial  10.96.0.29:8012
+#   autosre-vllm-local        10.96.0.30:8010
+#   autosre-proxy             10.96.0.31:8011
+#   autosre-codex-proxy       10.96.0.32:8012
+#   autosre-browser           10.96.0.33:3010
+#   autosre-dropbox           10.96.0.34:8443  (Service stays NodePort; pinned for registry tidiness)
+#
+# Why static pins are safe: k3s service-cidr is 10.96.0.0/12 and these pins
+# sit in the KEP-3070 lower band (10.96.0.0/24), which the allocator prefers
+# NOT to use for dynamic assignment (upper-band-first). Collision risk with
+# dynamically allocated ClusterIPs is low, though not a hard guarantee.
+# 10.96.0.1 = kubernetes apiserver VIP, 10.96.0.10 = kube-dns; both avoided.
+#
+# clusterIP is an IMMUTABLE Service field: re-pinning requires delete +
+# recreate of the Service. The meeting-scribe deploy wrapper self-heals that
+# (it deletes a Service whose ClusterIP drifts from the chart before helm
+# upgrade). An empty clusterIP value falls back to dynamic allocation.
+service:
+  vllm:
+    type: ClusterIP
+    port: 8010
+    clusterIP: 10.96.0.30
+  browser:
+    type: ClusterIP
+    port: 3010
+    clusterIP: 10.96.0.33
+  proxy:
+    type: ClusterIP
+    port: 8011
+    clusterIP: 10.96.0.31
+  codexProxy:
+    type: ClusterIP
+    port: 8012
+    clusterIP: 10.96.0.32
+  dropbox:
+    # type lives in the dropbox template (hardcoded NodePort); only the
+    # ClusterIP pin is configured here.
+    clusterIP: 10.96.0.34

@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "autosre.browser.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "autosre.browser.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.browser.type }}
+  {{- with .Values.service.browser.clusterIP }}
+  # Pinned ClusterIP (static registry, see values.yaml). Empty = dynamic.
+  clusterIP: {{ . }}
+  {{- end }}
+  ports:
+    - port: {{ .Values.service.browser.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "autosre.browser.selectorLabels" . | nindent 4 }}

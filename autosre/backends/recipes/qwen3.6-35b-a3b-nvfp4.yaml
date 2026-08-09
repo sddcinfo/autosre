@@ -1,0 +1,76 @@
+# Qwen3.6-35B-A3B-NVFP4 - production canonical recipe for autosre vLLM.
+#
+# NVIDIA-published NVFP4 checkpoint (mixed precision: NVFP4 experts + FP8
+# attention, quant_algo MIXED_PRECISION). vLLM auto-detects it as
+# modelopt_mixed, so `quantization` is left empty (forcing fp8 here would
+# mismatch the weights). Promoted in place over the FP8 recipe 2026-07-01 after
+# the spike + E2E: quality on par to slightly better than FP8, decode +30-53%,
+# and ~14 GiB of weight budget freed (spent on KV at equal util, or handed back
+# to the host at FP8-equal KV, the meeting-scribe ASR-starvation lever).
+#
+# At gpu_memory_utilization=0.60 the 35B weights + KV cache leave enough of the
+# GB10's unified memory for meeting-scribe's diarize/asr/tts containers to run
+# alongside (same envelope the FP8 recipe settled on).
+#
+# The MoE currently runs the Marlin weight-only FP4 path on SM121 (vLLM reports
+# "no native FP4 support"), so the throughput gain is a floor, not the ceiling;
+# a native FlashInfer NVFP4 MoE backend is the tracked perf-tuning follow-up.
+
+model_key: qwen3.6-nvfp4
+model_id: nvidia/Qwen3.6-35B-A3B-NVFP4
+short_name: Qwen3.6-35B-NVFP4
+description: "Qwen3.6 NVFP4 mixed precision (production)"
+
+# Stock vLLM 0.24.0 aarch64 image, tag-pinned (the NVFP4 checkpoint has no
+# stable repo digest worth pinning against, and 0.24.0 carries the lm_head
+# loader fix vllm#42124 that 0.22.0 lacked). To upgrade: pull new image,
+# confirm `pip show vllm`, run `autosre perf run` against the committed
+# baseline, then update this tag.
+docker_image: "vllm/vllm-openai:v0.24.0-aarch64-cu129-ubuntu2404"
+
+mode: solo
+tensor_parallel: 1
+max_model_len: 262144
+gpu_memory_utilization: 0.60
+
+max_num_seqs: 4
+max_num_batched_tokens: 4096
+
+kv_cache_dtype: fp8
+# Empty: vLLM auto-detects modelopt_mixed from the checkpoint. Do NOT set fp8.
+quantization: ""
+
+# attention_backend: flashinfer is REQUIRED on GB10 SM121 (NVIDIA forum thread
+# 366822). NVFP4 uses flashinfer FP8 attention over the NVFP4 experts.
+attention_backend: flashinfer
+
+extra_args:
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser=qwen3_coder"
+  - "--reasoning-parser=qwen3"
+  - "--enable-prefix-caching"
+  - "--enable-chunked-prefill"
+  - "--load-format=fastsafetensors"
+  - "--scheduling-policy=priority"
+
+# Production hardening env vars - the first three are REQUIRED on GB10 SM121 per
+# the 2026-04-18/19 cuBLAS_STATUS_INTERNAL_ERROR investigation
+# (reports/reliability/cublas_crash_2026-04-18.md). VLLM_USE_DEEP_GEMM=0 is new
+# for the stock 0.24.0 image: its DeepGEMM FP8-MoE backend crashes on SM121
+# ("Unknown SF transformation", deepgemm layout.hpp:59), so the NVFP4 experts
+# route through the Marlin weight-only path instead.
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+  VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+  VLLM_USE_DEEP_GEMM: "0"
+
+capabilities:
+  tool_calling: true
+  reasoning: true
+  multimodal: false
+  max_context: 262144
+  active_params: "3B"
+  total_params: "35B"
+
+best_for: "Qwen3.6 NVFP4 mixed precision - production translation + coding agent"

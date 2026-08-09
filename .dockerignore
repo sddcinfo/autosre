@@ -1,0 +1,21 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+*.egg-info/
+demo/runs/
+reports/
+benchmarks/results/
+*.tar
+# Never ship local state/secrets into a (public) image layer. The Dockerfiles
+# also COPY an explicit allowlist; this is the second layer of defense.
+.env
+.env.*
+workspace/
+.claude/
